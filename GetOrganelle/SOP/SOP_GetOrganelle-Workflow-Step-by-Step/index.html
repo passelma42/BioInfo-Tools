@@ -1,0 +1,4089 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bioinformatics workflows, SOPs and scripts">
+      
+      
+        <meta name="author" content="Pieter Asselman">
+      
+      
+      
+        <link rel="prev" href="../SOP_Preparing-Illumina-Shotgun-Reads-for-GetOrgan/">
+      
+      
+        <link rel="next" href="../SOP_Annotating-Validating-Extracting-Chlorop/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>GetOrganelle Workflow - BioInfo-TOOLS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#getorganelle-workflow-explained-step-by-step" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="BioInfo-TOOLS" class="md-header__button md-logo" aria-label="BioInfo-TOOLS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BioInfo-TOOLS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              GetOrganelle Workflow
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  Tools
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="BioInfo-TOOLS" class="md-nav__button md-logo" aria-label="BioInfo-TOOLS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BioInfo-TOOLS
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GetOrganelle
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GetOrganelle
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOPs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SOPs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SOP_Preparing-Illumina-Shotgun-Reads-for-GetOrgan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparing Illumina Reads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GetOrganelle Workflow
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GetOrganelle Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-input-data-and-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Input Data and Startup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Input Data and Startup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-pre-reading-fastq-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Pre-reading FASTQ Files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Pre-reading FASTQ Files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-estimating-reads-to-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Estimating Reads to Use
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 Estimating Reads to Use">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#influencing-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Influencing Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-reading-and-decompressing-fastq-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Reading and Decompressing FASTQ Files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Reading and Decompressing FASTQ Files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-determining-quality-encoding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Determining Quality Encoding
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3 Determining Quality Encoding">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-quality-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Quality Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4 Quality Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-read-length-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Read Length Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5 Read Length Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-of-step-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output of Step 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-building-seed-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Building Seed Reads
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Building Seed Reads">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seed-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seed Mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#log_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-coverage-estimation-and-parameter-optimisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Coverage Estimation and Parameter Optimisation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Coverage Estimation and Parameter Optimisation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#41-pre-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Pre-assembly
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.1 Pre-assembly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-coverage-estimation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Coverage Estimation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2 Coverage Estimation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#biological-interpretation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Biological Interpretation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-automatic-word-size-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Automatic Word Size Selection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 Automatic Word Size Selection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-a-word" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Is a Word?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-off
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Trade-off">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#large-word-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Large word size
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#small-word-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Small word size
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-building-the-read-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Building the Read Index
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Building the Read Index">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-iterative-read-recruitment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Iterative Read Recruitment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Iterative Read Recruitment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#initial-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial State
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#round-based-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round-Based Extension
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#log_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-and-aw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI and AW
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AI and AW">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AW
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#influence-of-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Influence of -R
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-increase-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Increase -R?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-generation-of-recruited-read-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Generation of Recruited Read Sets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Generation of Recruited Read Sets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-spades-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. SPAdes Assembly
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. SPAdes Assembly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-k-mers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your K-mers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-multiple-k-mers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Multiple K-mers?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-graph-slimming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Graph Slimming
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Graph Slimming">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#databases-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Databases Used
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-graph-disentangling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Graph Disentangling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Graph Disentangling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#repeat-copy-number-estimation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repeat Copy Number Estimation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-circular-plastome-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Circular Plastome Detection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Circular Plastome Detection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#successful-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Successful Result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#biological-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Biological Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#typical-sizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typical Sizes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-ssc-flip-flop-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. SSC Flip-Flop Detection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. SSC Flip-Flop Detection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-it-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What It Means
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-final-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Final Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Final Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Sequence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alternative-ssc-orientation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternative SSC Orientation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graph-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph File
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Image
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-interpreting-incomplete-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Interpreting Incomplete Results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-summary-of-the-most-important-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Summary of the Most Important Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-in-one-sentence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. In One Sentence
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SOP_Annotating-Validating-Extracting-Chlorop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annotation and Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background Information (scripts)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Background Information (scripts)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info/INFO_fastp-Paired-endread-preprocessing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    fastp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info/INFO_qc-with-FastQC-MultiQC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FastQC and MultiQC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info/INFO_GeSeq-plastome-annotation-QC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GeSeq
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-input-data-and-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Input Data and Startup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Input Data and Startup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-pre-reading-fastq-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Pre-reading FASTQ Files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Pre-reading FASTQ Files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-estimating-reads-to-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Estimating Reads to Use
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 Estimating Reads to Use">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#influencing-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Influencing Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-reading-and-decompressing-fastq-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Reading and Decompressing FASTQ Files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Reading and Decompressing FASTQ Files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-determining-quality-encoding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Determining Quality Encoding
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3 Determining Quality Encoding">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-quality-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Quality Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4 Quality Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-read-length-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Read Length Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5 Read Length Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-of-step-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output of Step 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-building-seed-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Building Seed Reads
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Building Seed Reads">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seed-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seed Mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#log_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-coverage-estimation-and-parameter-optimisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Coverage Estimation and Parameter Optimisation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Coverage Estimation and Parameter Optimisation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#41-pre-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Pre-assembly
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.1 Pre-assembly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-coverage-estimation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Coverage Estimation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2 Coverage Estimation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#biological-interpretation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Biological Interpretation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-automatic-word-size-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Automatic Word Size Selection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 Automatic Word Size Selection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-a-word" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Is a Word?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-off
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Trade-off">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#large-word-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Large word size
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#small-word-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Small word size
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-building-the-read-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Building the Read Index
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Building the Read Index">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-iterative-read-recruitment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Iterative Read Recruitment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Iterative Read Recruitment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#initial-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial State
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#round-based-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round-Based Extension
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#log_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-and-aw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI and AW
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AI and AW">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AW
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#influence-of-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Influence of -R
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-increase-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Increase -R?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-generation-of-recruited-read-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Generation of Recruited Read Sets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Generation of Recruited Read Sets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-spades-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. SPAdes Assembly
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. SPAdes Assembly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-k-mers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your K-mers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-multiple-k-mers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Multiple K-mers?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-graph-slimming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Graph Slimming
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Graph Slimming">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#databases-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Databases Used
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-graph-disentangling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Graph Disentangling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Graph Disentangling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#repeat-copy-number-estimation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repeat Copy Number Estimation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-circular-plastome-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Circular Plastome Detection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Circular Plastome Detection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#successful-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Successful Result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#biological-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Biological Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#typical-sizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typical Sizes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-ssc-flip-flop-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. SSC Flip-Flop Detection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. SSC Flip-Flop Detection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-it-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What It Means
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-final-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Final Outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Final Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Sequence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alternative-ssc-orientation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternative SSC Orientation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graph-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph File
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Image
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-interpreting-incomplete-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Interpreting Incomplete Results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-summary-of-the-most-important-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Summary of the Most Important Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-in-one-sentence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. In One Sentence
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="getorganelle-workflow-explained-step-by-step">GetOrganelle Workflow Explained Step-by-Step<a class="headerlink" href="#getorganelle-workflow-explained-step-by-step" title="Permanent link">&para;</a></h1>
+<p>This document explains what happens during a typical GetOrganelle plastome assembly run, including:</p>
+<ul>
+<li>What GetOrganelle is doing biologically and computationally</li>
+<li>Which files are created</li>
+<li>Which parameters affect each step</li>
+<li>Default behavior</li>
+<li>How the results are used in the next step</li>
+</ul>
+<p>The examples below refer to a chloroplast assembly using:</p>
+<div class="highlight"><pre><span></span><code>get_organelle_from_reads.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-1<span class="w"> </span>sample_R1.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-2<span class="w"> </span>sample_R2.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>output<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-R<span class="w"> </span><span class="m">15</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-k<span class="w"> </span><span class="m">21</span>,45,65,85,105<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-F<span class="w"> </span>embplant_pt<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-t<span class="w"> </span><span class="m">8</span>
+</code></pre></div>
+<hr />
+<h2 id="1-input-data-and-startup">1. Input Data and Startup<a class="headerlink" href="#1-input-data-and-startup" title="Permanent link">&para;</a></h2>
+<h3 id="log">Log<a class="headerlink" href="#log" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>get_organelle_from_reads.py
+-1 sample_R1.fastq.gz
+-2 sample_R2.fastq.gz
+-o output
+-R 15
+-k 21,45,65,85,105
+-F embplant_pt
+-t 8
+</code></pre></div>
+<h3 id="what-happens">What Happens<a class="headerlink" href="#what-happens" title="Permanent link">&para;</a></h3>
+<p>GetOrganelle starts by:</p>
+<ol>
+<li>Loading the paired-end FASTQ files.</li>
+<li>Loading the selected seed database.</li>
+<li>Loading the organelle gene label database.</li>
+<li>Creating the output directory structure.</li>
+<li>Checking software dependencies (Bowtie2, SPAdes, BLAST, Bandage).</li>
+</ol>
+<p>Biologically, no assembly occurs yet. GetOrganelle is preparing the resources required to identify chloroplast-derived reads among the much larger background of nuclear and mitochondrial reads.</p>
+<p>In a typical genome-skimming dataset:</p>
+<table>
+<thead>
+<tr>
+<th>Genome Type</th>
+<th>Copy Number per Cell</th>
+<th>Typical Representation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nuclear genome</td>
+<td>2 copies</td>
+<td>Most bases sequenced</td>
+</tr>
+<tr>
+<td>Mitochondrial genome</td>
+<td>10–1000 copies</td>
+<td>Moderate</td>
+</tr>
+<tr>
+<td>Chloroplast genome</td>
+<td>100–10,000 copies</td>
+<td>Often highly represented</td>
+</tr>
+</tbody>
+</table>
+<p>Because chloroplasts occur in many copies per cell, plastid reads are usually enriched even in untargeted sequencing datasets.</p>
+<hr />
+<h3 id="your-settings">Your Settings<a class="headerlink" href="#your-settings" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-1</code></td>
+<td>Forward reads</td>
+</tr>
+<tr>
+<td><code>-2</code></td>
+<td>Reverse reads</td>
+</tr>
+<tr>
+<td><code>-o</code></td>
+<td>Output folder</td>
+</tr>
+<tr>
+<td><code>-F embplant_pt</code></td>
+<td>Assemble chloroplast genome</td>
+</tr>
+<tr>
+<td><code>-R 15</code></td>
+<td>Maximum recruitment rounds</td>
+</tr>
+<tr>
+<td><code>-k 21,45,65,85,105</code></td>
+<td>SPAdes k-mer sizes</td>
+</tr>
+<tr>
+<td><code>-t 8</code></td>
+<td>Number of CPU threads</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h3>
+<p>No files are produced yet.</p>
+<hr />
+<h2 id="2-pre-reading-fastq-files">2. Pre-reading FASTQ Files<a class="headerlink" href="#2-pre-reading-fastq-files" title="Permanent link">&para;</a></h2>
+<h3 id="log_1">Log<a class="headerlink" href="#log_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Pre-reading fastq
+</code></pre></div>
+<hr />
+<h3 id="21-estimating-reads-to-use">2.1 Estimating Reads to Use<a class="headerlink" href="#21-estimating-reads-to-use" title="Permanent link">&para;</a></h3>
+<h4 id="log_2">Log<a class="headerlink" href="#log_2" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>Estimating reads to use ...
+</code></pre></div>
+<h4 id="what-happens_1">What Happens<a class="headerlink" href="#what-happens_1" title="Permanent link">&para;</a></h4>
+<p>GetOrganelle estimates whether it should use all reads or only a subset.</p>
+<p>This is important because:</p>
+<ul>
+<li>Organellar genomes are very small.</li>
+<li>Most reads in genome skimming datasets originate from the nuclear genome.</li>
+<li>Using all reads may unnecessarily increase RAM and CPU requirements.</li>
+</ul>
+<p>For a typical angiosperm:</p>
+<table>
+<thead>
+<tr>
+<th>Genome</th>
+<th>Approximate Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nuclear</td>
+<td>500 Mb–30 Gb</td>
+</tr>
+<tr>
+<td>Chloroplast</td>
+<td>120–180 kb</td>
+</tr>
+<tr>
+<td>Mitochondrial</td>
+<td>200 kb–10 Mb</td>
+</tr>
+</tbody>
+</table>
+<p>Only a small fraction of reads are required to reconstruct the chloroplast genome.</p>
+<hr />
+<h4 id="influencing-parameters">Influencing Parameters<a class="headerlink" href="#influencing-parameters" title="Permanent link">&para;</a></h4>
+<p>Default:</p>
+<div class="highlight"><pre><span></span><code>--reduce-reads-for-coverage<span class="w"> </span>auto
+--max-reads<span class="w"> </span>auto
+</code></pre></div>
+<p>Use all reads:</p>
+<div class="highlight"><pre><span></span><code>--reduce-reads-for-coverage<span class="w"> </span>inf
+--max-reads<span class="w"> </span>inf
+</code></pre></div>
+<hr />
+<h4 id="output_1">Output<a class="headerlink" href="#output_1" title="Permanent link">&para;</a></h4>
+<p>Internal estimate only.</p>
+<p>No file produced.</p>
+<hr />
+<h3 id="22-reading-and-decompressing-fastq-files">2.2 Reading and Decompressing FASTQ Files<a class="headerlink" href="#22-reading-and-decompressing-fastq-files" title="Permanent link">&para;</a></h3>
+<h4 id="log_3">Log<a class="headerlink" href="#log_3" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>Unzipping reads file
+</code></pre></div>
+<h4 id="what-happens_2">What Happens<a class="headerlink" href="#what-happens_2" title="Permanent link">&para;</a></h4>
+<p>Compressed FASTQ files are decompressed and streamed into memory.</p>
+<p>Reads are not permanently decompressed.</p>
+<p>GetOrganelle records:</p>
+<ul>
+<li>read counts</li>
+<li>sequence lengths</li>
+<li>quality scores</li>
+</ul>
+<p>for later parameter optimization.</p>
+<hr />
+<h3 id="23-determining-quality-encoding">2.3 Determining Quality Encoding<a class="headerlink" href="#23-determining-quality-encoding" title="Permanent link">&para;</a></h3>
+<h4 id="log_4">Log<a class="headerlink" href="#log_4" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>Identified quality encoding format = Sanger
+Phred offset = 33
+</code></pre></div>
+<h4 id="what-happens_3">What Happens<a class="headerlink" href="#what-happens_3" title="Permanent link">&para;</a></h4>
+<p>GetOrganelle determines the FASTQ quality score format.</p>
+<p>Modern Illumina sequencing uses:</p>
+<div class="highlight"><pre><span></span><code>Phred+33
+</code></pre></div>
+<p>The quality score reflects the probability of sequencing error:</p>
+<table>
+<thead>
+<tr>
+<th>Q-score</th>
+<th>Error Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q20</td>
+<td>1%</td>
+</tr>
+<tr>
+<td>Q30</td>
+<td>0.1%</td>
+</tr>
+<tr>
+<td>Q40</td>
+<td>0.01%</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="24-quality-analysis">2.4 Quality Analysis<a class="headerlink" href="#24-quality-analysis" title="Permanent link">&para;</a></h3>
+<h4 id="log_5">Log<a class="headerlink" href="#log_5" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>Mean error rate = 0.0004
+</code></pre></div>
+<h4 id="what-happens_4">What Happens<a class="headerlink" href="#what-happens_4" title="Permanent link">&para;</a></h4>
+<p>GetOrganelle estimates overall sequencing quality.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>0.0004 = 0.04%
+</code></pre></div>
+<p>This indicates excellent Illumina data.</p>
+<p>High-quality reads improve:</p>
+<ul>
+<li>read recruitment</li>
+<li>graph construction</li>
+<li>repeat resolution</li>
+<li>plastome circularisation</li>
+</ul>
+<hr />
+<h3 id="25-read-length-analysis">2.5 Read Length Analysis<a class="headerlink" href="#25-read-length-analysis" title="Permanent link">&para;</a></h3>
+<h4 id="log_6">Log<a class="headerlink" href="#log_6" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>Mean = 138.5 bp
+Maximum = 151 bp
+</code></pre></div>
+<h4 id="what-happens_5">What Happens<a class="headerlink" href="#what-happens_5" title="Permanent link">&para;</a></h4>
+<p>Read lengths are measured.</p>
+<p>These values influence:</p>
+<ul>
+<li>recruitment word size</li>
+<li>k-mer selection</li>
+<li>graph connectivity</li>
+<li>repeat resolution</li>
+</ul>
+<p>Longer reads generally improve assembly quality because they span more repetitive regions.</p>
+<hr />
+<h4 id="output-of-step-2">Output of Step 2<a class="headerlink" href="#output-of-step-2" title="Permanent link">&para;</a></h4>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Reads used = 3626644 + 3626644
+</code></pre></div>
+<p>Total:</p>
+<div class="highlight"><pre><span></span><code>~7.3 million paired reads
+</code></pre></div>
+<p>These reads move to the recruitment phase.</p>
+<hr />
+<h2 id="3-building-seed-reads">3. Building Seed Reads<a class="headerlink" href="#3-building-seed-reads" title="Permanent link">&para;</a></h2>
+<h3 id="log_7">Log<a class="headerlink" href="#log_7" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Making seed reads
+</code></pre></div>
+<hr />
+<h3 id="what-happens_6">What Happens<a class="headerlink" href="#what-happens_6" title="Permanent link">&para;</a></h3>
+<p>This is one of the most important steps in GetOrganelle.</p>
+<p>The original sequencing data contains:</p>
+<ul>
+<li>nuclear reads</li>
+<li>chloroplast reads</li>
+<li>mitochondrial reads</li>
+<li>contaminants</li>
+<li>sequencing artefacts</li>
+</ul>
+<p>GetOrganelle first identifies reads that almost certainly originate from the target organelle.</p>
+<hr />
+<h3 id="seed-mapping">Seed Mapping<a class="headerlink" href="#seed-mapping" title="Permanent link">&para;</a></h3>
+<h3 id="log_8">Log<a class="headerlink" href="#log_8" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Mapping reads to seed bowtie2 index
+</code></pre></div>
+<h3 id="what-happens_7">What Happens<a class="headerlink" href="#what-happens_7" title="Permanent link">&para;</a></h3>
+<p>Bowtie2 aligns reads against reference chloroplast genes.</p>
+<p>The built-in database contains highly conserved plastid genes such as:</p>
+<ul>
+<li>rbcL</li>
+<li>matK</li>
+<li>psbA</li>
+<li>ndhF</li>
+<li>atpB</li>
+<li>rpo genes</li>
+<li>rrn genes</li>
+</ul>
+<p>These genes are found across most land plants and provide reliable starting points.</p>
+<p>Biologically, this step captures reads from conserved regions and then expands outward into less conserved parts of the plastome.</p>
+<hr />
+<h3 id="output_2">Output<a class="headerlink" href="#output_2" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>seed/embplant_pt.initial.fq
+</code></pre></div>
+<p>Contains:</p>
+<ul>
+<li>candidate plastid reads</li>
+<li>reads matching chloroplast reference genes</li>
+</ul>
+<hr />
+<h2 id="4-coverage-estimation-and-parameter-optimisation">4. Coverage Estimation and Parameter Optimisation<a class="headerlink" href="#4-coverage-estimation-and-parameter-optimisation" title="Permanent link">&para;</a></h2>
+<h3 id="log_9">Log<a class="headerlink" href="#log_9" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Checking seed reads and parameters
+</code></pre></div>
+<hr />
+<h3 id="41-pre-assembly">4.1 Pre-assembly<a class="headerlink" href="#41-pre-assembly" title="Permanent link">&para;</a></h3>
+<h4 id="log_10">Log<a class="headerlink" href="#log_10" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>Pre-assembling mapped reads
+</code></pre></div>
+<h4 id="what-happens_8">What Happens<a class="headerlink" href="#what-happens_8" title="Permanent link">&para;</a></h4>
+<p>A small exploratory assembly is built.</p>
+<p>Purpose:</p>
+<ul>
+<li>estimate plastome coverage</li>
+<li>estimate graph complexity</li>
+<li>optimise recruitment parameters</li>
+</ul>
+<p>This assembly is temporary and not part of the final result.</p>
+<hr />
+<h3 id="42-coverage-estimation">4.2 Coverage Estimation<a class="headerlink" href="#42-coverage-estimation" title="Permanent link">&para;</a></h3>
+<h4 id="log_11">Log<a class="headerlink" href="#log_11" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>Estimated embplant_pt-hitting base-coverage = 27.1
+</code></pre></div>
+<h4 id="biological-interpretation">Biological Interpretation<a class="headerlink" href="#biological-interpretation" title="Permanent link">&para;</a></h4>
+<p>Estimated chloroplast coverage:</p>
+<div class="highlight"><pre><span></span><code>27×
+</code></pre></div>
+<p>Coverage strongly influences assembly success.</p>
+<table>
+<thead>
+<tr>
+<th>Coverage</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt;10×</td>
+<td>Usually problematic</td>
+</tr>
+<tr>
+<td>10–20×</td>
+<td>Often fragmented</td>
+</tr>
+<tr>
+<td>20–50×</td>
+<td>Usually workable</td>
+</tr>
+<tr>
+<td>50–100×</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>&gt;100×</td>
+<td>Excellent</td>
+</tr>
+</tbody>
+</table>
+<p>For plastomes:</p>
+<div class="highlight"><pre><span></span><code>25–30× is adequate but not luxurious
+</code></pre></div>
+<p>The fragmented graph in your run is therefore not surprising.</p>
+<hr />
+<h3 id="43-automatic-word-size-selection">4.3 Automatic Word Size Selection<a class="headerlink" href="#43-automatic-word-size-selection" title="Permanent link">&para;</a></h3>
+<h4 id="log_12">Log<a class="headerlink" href="#log_12" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>Estimated word size(s): 55
+Setting '-w 55'
+</code></pre></div>
+<h4 id="what-is-a-word">What Is a Word?<a class="headerlink" href="#what-is-a-word" title="Permanent link">&para;</a></h4>
+<p>A word is GetOrganelle's internal recruitment unit.</p>
+<p>It functions similarly to a k-mer.</p>
+<p>The word size determines whether new reads are sufficiently similar to already recruited organelle reads.</p>
+<hr />
+<h4 id="trade-off">Trade-off<a class="headerlink" href="#trade-off" title="Permanent link">&para;</a></h4>
+<h5 id="large-word-size">Large word size<a class="headerlink" href="#large-word-size" title="Permanent link">&para;</a></h5>
+<ul>
+<li>More specific</li>
+<li>Fewer false positives</li>
+<li>Can miss low-coverage regions</li>
+</ul>
+<h5 id="small-word-size">Small word size<a class="headerlink" href="#small-word-size" title="Permanent link">&para;</a></h5>
+<ul>
+<li>More sensitive</li>
+<li>Better recovery of difficult regions</li>
+<li>More noise</li>
+</ul>
+<hr />
+<h4 id="parameter">Parameter<a class="headerlink" href="#parameter" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>-w
+</code></pre></div>
+<p>Default:</p>
+<div class="highlight"><pre><span></span><code>Automatically estimated
+</code></pre></div>
+<hr />
+<h2 id="5-building-the-read-index">5. Building the Read Index<a class="headerlink" href="#5-building-the-read-index" title="Permanent link">&para;</a></h2>
+<h3 id="log_13">Log<a class="headerlink" href="#log_13" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Making read index
+</code></pre></div>
+<hr />
+<h3 id="what-happens_9">What Happens<a class="headerlink" href="#what-happens_9" title="Permanent link">&para;</a></h3>
+<p>GetOrganelle creates a lookup database linking:</p>
+<div class="highlight"><pre><span></span><code>word → read
+read → word
+</code></pre></div>
+<p>This allows rapid identification of matching reads during recruitment.</p>
+<hr />
+<h3 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>5271265 candidates in all 7253288 reads
+</code></pre></div>
+<p>Meaning:</p>
+<div class="highlight"><pre><span></span><code>5.3 million reads
+</code></pre></div>
+<p>appear potentially chloroplast-derived.</p>
+<hr />
+<h3 id="output_3">Output<a class="headerlink" href="#output_3" title="Permanent link">&para;</a></h3>
+<p>Internal index only.</p>
+<p>No final user file produced.</p>
+<hr />
+<h2 id="6-iterative-read-recruitment">6. Iterative Read Recruitment<a class="headerlink" href="#6-iterative-read-recruitment" title="Permanent link">&para;</a></h2>
+<h3 id="log_14">Log<a class="headerlink" href="#log_14" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Extending
+</code></pre></div>
+<p>This is arguably the key innovation of GetOrganelle.</p>
+<hr />
+<h3 id="initial-state">Initial State<a class="headerlink" href="#initial-state" title="Permanent link">&para;</a></h3>
+<p>Starts with:</p>
+<div class="highlight"><pre><span></span><code>Seed reads
+</code></pre></div>
+<p>identified from Bowtie2 mapping.</p>
+<hr />
+<h3 id="round-based-extension">Round-Based Extension<a class="headerlink" href="#round-based-extension" title="Permanent link">&para;</a></h3>
+<h3 id="log_15">Log<a class="headerlink" href="#log_15" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Round 1
+Round 2
+...
+Round 15
+</code></pre></div>
+<h3 id="what-happens_10">What Happens<a class="headerlink" href="#what-happens_10" title="Permanent link">&para;</a></h3>
+<p>Each round:</p>
+<ol>
+<li>Find reads sharing words with recruited reads.</li>
+<li>Add newly matching reads.</li>
+<li>Update the recruitment database.</li>
+<li>Repeat.</li>
+</ol>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Known plastid reads
+       ↓
+Find similar reads
+       ↓
+Recruit them
+       ↓
+Expand plastid read set
+       ↓
+Repeat
+</code></pre></div>
+<hr />
+<h3 id="ai-and-aw">AI and AW<a class="headerlink" href="#ai-and-aw" title="Permanent link">&para;</a></h3>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>AI 2342216
+AW 89593932
+</code></pre></div>
+<h4 id="ai">AI<a class="headerlink" href="#ai" title="Permanent link">&para;</a></h4>
+<p>Accepted Identifiers</p>
+<p>Number of recruited read groups.</p>
+<h4 id="aw">AW<a class="headerlink" href="#aw" title="Permanent link">&para;</a></h4>
+<p>Accepted Words</p>
+<p>Number of words stored in the recruitment database.</p>
+<p>Growth slows near convergence.</p>
+<hr />
+<h3 id="influence-of-r">Influence of -R<a class="headerlink" href="#influence-of-r" title="Permanent link">&para;</a></h3>
+<p>Your run:</p>
+<div class="highlight"><pre><span></span><code>-R<span class="w"> </span><span class="m">15</span>
+</code></pre></div>
+<p>Meaning:</p>
+<div class="highlight"><pre><span></span><code>Maximum 15 recruitment rounds
+</code></pre></div>
+<p>Your log showed:</p>
+<div class="highlight"><pre><span></span><code>Hit the round limit 15 and terminated
+</code></pre></div>
+<p>which suggests recruitment had not yet fully plateaued.</p>
+<hr />
+<h3 id="why-increase-r">Why Increase -R?<a class="headerlink" href="#why-increase-r" title="Permanent link">&para;</a></h3>
+<p>Difficult plastomes may require:</p>
+<div class="highlight"><pre><span></span><code>-R<span class="w"> </span><span class="m">30</span>
+-R<span class="w"> </span><span class="m">50</span>
+-R<span class="w"> </span><span class="m">100</span>
+</code></pre></div>
+<p>especially:</p>
+<ul>
+<li>low-coverage datasets</li>
+<li>degraded herbarium DNA</li>
+<li>highly rearranged plastomes</li>
+</ul>
+<hr />
+<h2 id="7-generation-of-recruited-read-sets">7. Generation of Recruited Read Sets<a class="headerlink" href="#7-generation-of-recruited-read-sets" title="Permanent link">&para;</a></h2>
+<h3 id="log_16">Log<a class="headerlink" href="#log_16" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Separating extended fastq
+</code></pre></div>
+<h3 id="what-happens_11">What Happens<a class="headerlink" href="#what-happens_11" title="Permanent link">&para;</a></h3>
+<p>After recruitment, all candidate plastid reads are written into new FASTQ files.</p>
+<p>These files contain only organelle-enriched reads.</p>
+<hr />
+<h3 id="output_4">Output<a class="headerlink" href="#output_4" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>extended_1_paired.fq
+extended_2_paired.fq
+extended_1_unpaired.fq
+extended_2_unpaired.fq
+</code></pre></div>
+<p>These are passed directly to SPAdes.</p>
+<hr />
+<h2 id="8-spades-assembly">8. SPAdes Assembly<a class="headerlink" href="#8-spades-assembly" title="Permanent link">&para;</a></h2>
+<h3 id="log_17">Log<a class="headerlink" href="#log_17" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Assembling using SPAdes
+</code></pre></div>
+<hr />
+<h3 id="what-happens_12">What Happens<a class="headerlink" href="#what-happens_12" title="Permanent link">&para;</a></h3>
+<p>Read recruitment stops.</p>
+<p>SPAdes constructs de Bruijn graphs from the recruited read set.</p>
+<p>The graph represents overlaps among reads.</p>
+<hr />
+<h3 id="your-k-mers">Your K-mers<a class="headerlink" href="#your-k-mers" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>-k<span class="w"> </span><span class="m">21</span>,45,65,85,105
+</code></pre></div>
+<hr />
+<h3 id="why-multiple-k-mers">Why Multiple K-mers?<a class="headerlink" href="#why-multiple-k-mers" title="Permanent link">&para;</a></h3>
+<p>Small k-mers:</p>
+<ul>
+<li>bridge low-coverage regions</li>
+<li>connect fragmented regions</li>
+</ul>
+<p>Large k-mers:</p>
+<ul>
+<li>resolve repeats</li>
+<li>remove ambiguity</li>
+<li>improve graph accuracy</li>
+</ul>
+<p>SPAdes combines information from all k-mer sizes.</p>
+<hr />
+<h3 id="output_5">Output<a class="headerlink" href="#output_5" title="Permanent link">&para;</a></h3>
+<p>Most important file:</p>
+<div class="highlight"><pre><span></span><code>assembly_graph.fastg
+</code></pre></div>
+<p>This is the raw assembly graph.</p>
+<hr />
+<h2 id="9-graph-slimming">9. Graph Slimming<a class="headerlink" href="#9-graph-slimming" title="Permanent link">&para;</a></h2>
+<h3 id="log_18">Log<a class="headerlink" href="#log_18" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Slimming assembly graphs
+</code></pre></div>
+<hr />
+<h3 id="what-happens_13">What Happens<a class="headerlink" href="#what-happens_13" title="Permanent link">&para;</a></h3>
+<p>The raw graph may still contain:</p>
+<ul>
+<li>chloroplast contigs</li>
+<li>mitochondrial contigs</li>
+<li>nuclear contigs</li>
+<li>contaminants</li>
+<li>assembly artefacts</li>
+</ul>
+<p>GetOrganelle identifies likely organellar components using BLAST searches against the label databases.</p>
+<hr />
+<h3 id="databases-used">Databases Used<a class="headerlink" href="#databases-used" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>embplant_pt
+embplant_mt
+</code></pre></div>
+<p>and associated chloroplast genes.</p>
+<hr />
+<h3 id="output_6">Output<a class="headerlink" href="#output_6" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>assembly_graph.fastg.extend-embplant_pt-embplant_mt.fastg
+</code></pre></div>
+<p>This is usually the most informative graph file for Bandage visualisation.</p>
+<hr />
+<h2 id="10-graph-disentangling">10. Graph Disentangling<a class="headerlink" href="#10-graph-disentangling" title="Permanent link">&para;</a></h2>
+<h3 id="log_19">Log<a class="headerlink" href="#log_19" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Disentangling ...
+</code></pre></div>
+<hr />
+<h3 id="what-happens_14">What Happens<a class="headerlink" href="#what-happens_14" title="Permanent link">&para;</a></h3>
+<p>GetOrganelle attempts to reconstruct complete plastome topology.</p>
+<p>Questions it tries to answer:</p>
+<ul>
+<li>Which contigs belong together?</li>
+<li>Which branches are repeats?</li>
+<li>Where are the IRs?</li>
+<li>Which path forms a circular chromosome?</li>
+</ul>
+<hr />
+<h3 id="repeat-copy-number-estimation">Repeat Copy Number Estimation<a class="headerlink" href="#repeat-copy-number-estimation" title="Permanent link">&para;</a></h3>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Vertex_95237 #copy = 2
+</code></pre></div>
+<p>Usually indicates:</p>
+<div class="highlight"><pre><span></span><code>Inverted Repeat (IR)
+</code></pre></div>
+<p>regions.</p>
+<p>These repeats are typically:</p>
+<div class="highlight"><pre><span></span><code>20–30 kb
+</code></pre></div>
+<p>in flowering plant plastomes.</p>
+<hr />
+<h2 id="11-circular-plastome-detection">11. Circular Plastome Detection<a class="headerlink" href="#11-circular-plastome-detection" title="Permanent link">&para;</a></h2>
+<h3 id="successful-result">Successful Result<a class="headerlink" href="#successful-result" title="Permanent link">&para;</a></h3>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Result status of embplant_pt: circular genome
+</code></pre></div>
+<hr />
+<h3 id="biological-structure">Biological Structure<a class="headerlink" href="#biological-structure" title="Permanent link">&para;</a></h3>
+<p>A typical angiosperm plastome contains:</p>
+<div class="highlight"><pre><span></span><code>LSC
+ ↓
+IRb
+ ↓
+SSC
+ ↓
+IRa
+ ↓
+back to LSC
+</code></pre></div>
+<hr />
+<h3 id="typical-sizes">Typical Sizes<a class="headerlink" href="#typical-sizes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Typical Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LSC</td>
+<td>80–95 kb</td>
+</tr>
+<tr>
+<td>SSC</td>
+<td>16–25 kb</td>
+</tr>
+<tr>
+<td>IR</td>
+<td>20–30 kb</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="12-ssc-flip-flop-detection">12. SSC Flip-Flop Detection<a class="headerlink" href="#12-ssc-flip-flop-detection" title="Permanent link">&para;</a></h2>
+<h3 id="log_20">Log<a class="headerlink" href="#log_20" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>More than one circular genome structure produced
+</code></pre></div>
+<hr />
+<h3 id="what-it-means">What It Means<a class="headerlink" href="#what-it-means" title="Permanent link">&para;</a></h3>
+<p>Many chloroplast genomes naturally occur in two alternative forms.</p>
+<p>The SSC can invert through recombination between the inverted repeats.</p>
+<p>Therefore both structures are biologically valid.</p>
+<hr />
+<h3 id="output_7">Output<a class="headerlink" href="#output_7" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>PATH1
+PATH2
+</code></pre></div>
+<p>Both usually represent the same plastome.</p>
+<hr />
+<h2 id="13-final-outputs">13. Final Outputs<a class="headerlink" href="#13-final-outputs" title="Permanent link">&para;</a></h2>
+<h3 id="main-sequence">Main Sequence<a class="headerlink" href="#main-sequence" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>embplant_pt.K105.complete.graph1.1.path_sequence.fasta
+</code></pre></div>
+<p>The primary plastome assembly.</p>
+<hr />
+<h3 id="alternative-ssc-orientation">Alternative SSC Orientation<a class="headerlink" href="#alternative-ssc-orientation" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>embplant_pt.K105.complete.graph1.2.path_sequence.fasta
+</code></pre></div>
+<p>Equivalent SSC-flipped structure.</p>
+<hr />
+<h3 id="graph-file">Graph File<a class="headerlink" href="#graph-file" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>embplant_pt.K105.complete.graph1.selected_graph.gfa
+</code></pre></div>
+<p>Graph representation suitable for Bandage.</p>
+<hr />
+<h3 id="image">Image<a class="headerlink" href="#image" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>embplant_pt.K105.complete.graph1.selected_graph.png
+</code></pre></div>
+<p>Quick graph visualisation.</p>
+<hr />
+<h2 id="14-interpreting-incomplete-results">14. Interpreting Incomplete Results<a class="headerlink" href="#14-interpreting-incomplete-results" title="Permanent link">&para;</a></h2>
+<p>If the assembly does <strong>not</strong> produce a circular plastome and instead reports:</p>
+<div class="highlight"><pre><span></span><code>Multiple isolated embplant_pt components detected
+</code></pre></div>
+<p>or</p>
+<div class="highlight"><pre><span></span><code>Result status of embplant_pt: 10 scaffold(s)
+</code></pre></div>
+<p>common causes include:</p>
+<ul>
+<li>low plastome coverage (&lt;30×)</li>
+<li>degraded DNA</li>
+<li>missing regions</li>
+<li>long repeats</li>
+<li>mitochondrial plastid insertions (MTPTs)</li>
+<li>nuclear plastid insertions (NUPTs)</li>
+<li>contamination</li>
+<li>premature recruitment termination</li>
+</ul>
+<p>Possible solutions:</p>
+<div class="highlight"><pre><span></span><code>-R<span class="w"> </span><span class="m">50</span>
+</code></pre></div>
+<p>Increase recruitment rounds.</p>
+<div class="highlight"><pre><span></span><code>-w<span class="w"> </span><span class="m">45</span>
+</code></pre></div>
+<p>Use a smaller word size.</p>
+<div class="highlight"><pre><span></span><code>-k<span class="w"> </span><span class="m">21</span>,33,45,65,85
+</code></pre></div>
+<p>Use more sensitive k-mers.</p>
+<div class="highlight"><pre><span></span><code>-s<span class="w"> </span>related_species_plastome.fasta
+</code></pre></div>
+<p>Provide a closely related plastome reference.</p>
+<p>Always inspect:</p>
+<div class="highlight"><pre><span></span><code>assembly_graph.fastg.extend-embplant_pt-embplant_mt.fastg
+</code></pre></div>
+<p>in Bandage before changing parameters.</p>
+<hr />
+<h2 id="15-summary-of-the-most-important-parameters">15. Summary of the Most Important Parameters<a class="headerlink" href="#15-summary-of-the-most-important-parameters" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-F</code></td>
+<td>none</td>
+<td>Organelle type</td>
+</tr>
+<tr>
+<td><code>-R</code></td>
+<td>auto (~10–15)</td>
+<td>Recruitment rounds</td>
+</tr>
+<tr>
+<td><code>-w</code></td>
+<td>auto</td>
+<td>Recruitment word size</td>
+</tr>
+<tr>
+<td><code>-k</code></td>
+<td>auto</td>
+<td>SPAdes k-mers</td>
+</tr>
+<tr>
+<td><code>-t</code></td>
+<td>1</td>
+<td>CPU threads</td>
+</tr>
+<tr>
+<td><code>--max-reads</code></td>
+<td>auto</td>
+<td>Maximum reads used</td>
+</tr>
+<tr>
+<td><code>--reduce-reads-for-coverage</code></td>
+<td>auto</td>
+<td>Downsampling</td>
+</tr>
+<tr>
+<td><code>-s</code></td>
+<td>built-in seed</td>
+<td>Reference seed sequence</td>
+</tr>
+<tr>
+<td><code>--genes</code></td>
+<td>built-in labels</td>
+<td>Organelle gene identification</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="16-in-one-sentence">16. In One Sentence<a class="headerlink" href="#16-in-one-sentence" title="Permanent link">&para;</a></h2>
+<p>GetOrganelle works by identifying a small set of highly confident organelle reads, iteratively recruiting additional organelle-derived reads, assembling them with SPAdes, and then using graph topology, coverage, and organelle gene annotations to reconstruct the most likely complete circular organelle genome.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

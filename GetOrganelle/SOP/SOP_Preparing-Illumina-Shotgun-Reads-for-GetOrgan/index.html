@@ -1,0 +1,2316 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bioinformatics workflows, SOPs and scripts">
+      
+      
+        <meta name="author" content="Pieter Asselman">
+      
+      
+      
+        <link rel="prev" href="../../">
+      
+      
+        <link rel="next" href="../SOP_GetOrganelle-Workflow-Step-by-Step/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Preparing Illumina Reads - BioInfo-TOOLS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sop-preparing-illumina-shotgun-reads-for-getorganelle" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="BioInfo-TOOLS" class="md-header__button md-logo" aria-label="BioInfo-TOOLS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BioInfo-TOOLS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Preparing Illumina Reads
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  Tools
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="BioInfo-TOOLS" class="md-nav__button md-logo" aria-label="BioInfo-TOOLS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BioInfo-TOOLS
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GetOrganelle
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GetOrganelle
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOPs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SOPs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparing Illumina Reads
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparing Illumina Reads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-document-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Document Information
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Background
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-software-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Software Requirements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Software Requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conda-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conda Environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-directory-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Directory Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-flowthrough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Flowthrough
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Flowthrough">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-initial-quality-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1. Initial Quality Control
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 1. Initial Quality Control">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-fastqc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run FastQC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batch-processing-with-gnu-parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch Processing with GNU Parallel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generate-multiqc-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generate MultiQC Report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#review-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review Results
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-read-cleaning-with-fastp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2. Read Cleaning with fastp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 2. Read Cleaning with fastp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recommended-default-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended Default Workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameter-explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameter Explanation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-batch-processing-with-gnu-parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3. Batch Processing with GNU Parallel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3. Batch Processing with GNU Parallel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recommended-batch-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended Batch Command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-minimal-filtering-option" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4. Minimal Filtering Option
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-optional-contaminant-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5. Optional Contaminant Filtering
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 5. Optional Contaminant Filtering">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#when-to-consider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to Consider
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#typical-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typical Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-quality-control-after-trimming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6. Quality Control After Trimming
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 6. Quality Control After Trimming">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#batch-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-7-run-getorganelle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7. Run GetOrganelle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 7. Run GetOrganelle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#install-plastomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install plastomes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chloroplast-genome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chloroplast Genome
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mitochondrial-genome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mitochondrial Genome
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nuclear-ribosomal-dna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nuclear Ribosomal DNA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batch-getorganelle-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch GetOrganelle Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-recommendations-by-dataset-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Recommendations by Dataset Type
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Best Practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#few-organelle-reads-recovered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Few Organelle Reads Recovered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fragmented-assemblies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fragmented Assemblies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SOP_GetOrganelle-Workflow-Step-by-Step/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GetOrganelle Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SOP_Annotating-Validating-Extracting-Chlorop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annotation and Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background Information (scripts)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Background Information (scripts)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info/INFO_fastp-Paired-endread-preprocessing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    fastp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info/INFO_qc-with-FastQC-MultiQC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FastQC and MultiQC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info/INFO_GeSeq-plastome-annotation-QC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GeSeq
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-document-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Document Information
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Background
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-software-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Software Requirements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Software Requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conda-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conda Environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-directory-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Directory Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-flowthrough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Flowthrough
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Flowthrough">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-initial-quality-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1. Initial Quality Control
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 1. Initial Quality Control">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-fastqc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run FastQC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batch-processing-with-gnu-parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch Processing with GNU Parallel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generate-multiqc-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generate MultiQC Report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#review-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review Results
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-read-cleaning-with-fastp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2. Read Cleaning with fastp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 2. Read Cleaning with fastp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recommended-default-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended Default Workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameter-explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameter Explanation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-batch-processing-with-gnu-parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3. Batch Processing with GNU Parallel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3. Batch Processing with GNU Parallel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recommended-batch-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended Batch Command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-minimal-filtering-option" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4. Minimal Filtering Option
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-optional-contaminant-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5. Optional Contaminant Filtering
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 5. Optional Contaminant Filtering">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#when-to-consider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to Consider
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#typical-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typical Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-quality-control-after-trimming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6. Quality Control After Trimming
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 6. Quality Control After Trimming">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#batch-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-7-run-getorganelle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7. Run GetOrganelle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 7. Run GetOrganelle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#install-plastomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install plastomes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chloroplast-genome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chloroplast Genome
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mitochondrial-genome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mitochondrial Genome
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nuclear-ribosomal-dna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nuclear Ribosomal DNA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batch-getorganelle-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch GetOrganelle Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-recommendations-by-dataset-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Recommendations by Dataset Type
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Best Practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#few-organelle-reads-recovered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Few Organelle Reads Recovered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fragmented-assemblies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fragmented Assemblies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sop-preparing-illumina-shotgun-reads-for-getorganelle">SOP: Preparing Illumina Shotgun Reads for GetOrganelle<a class="headerlink" href="#sop-preparing-illumina-shotgun-reads-for-getorganelle" title="Permanent link">&para;</a></h1>
+<h2 id="1-document-information">1. Document Information<a class="headerlink" href="#1-document-information" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOP Title</td>
+<td>Preparing Illumina Shotgun Reads for GetOrganelle</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>Last Updated</td>
+<td>2026-12-01</td>
+</tr>
+<tr>
+<td>Audience</td>
+<td>CeMoFE staff, bioinformatics users, graduate students</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>FastQC, MultiQC, fastp, GNU Parallel, GetOrganelle</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Paired-end Illumina shotgun FASTQ files</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Cleaned reads suitable for GetOrganelle assembly</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Purpose</strong>  </p>
+<p>This SOP describes the recommended workflow for preparing Illumina paired-end shotgun sequencing reads for organellar genome assembly using GetOrganelle.</p>
+<p>The workflow focuses on:</p>
+<ul>
+<li>Removing sequencing adapters</li>
+<li>Eliminating low-quality bases</li>
+<li>Preserving organellar reads</li>
+<li>Maintaining reproducibility</li>
+<li>Supporting batch processing of multiple samples</li>
+</ul>
+<p>The procedure is suitable for:</p>
+<ul>
+<li>Genome skimming datasets</li>
+<li>Whole-genome shotgun libraries</li>
+<li>Off-target reads from target enrichment experiments</li>
+<li>Fresh tissue DNA</li>
+<li>Herbarium DNA</li>
+</ul>
+<hr />
+<h2 id="2-background">2. Background<a class="headerlink" href="#2-background" title="Permanent link">&para;</a></h2>
+<p>GetOrganelle is highly tolerant of typical Illumina sequencing errors and generally does not require aggressive read filtering.</p>
+<p>Over-trimming can reduce assembly performance by:</p>
+<ul>
+<li>Removing informative reads</li>
+<li>Reducing organellar coverage</li>
+<li>Shortening already fragmented herbarium DNA</li>
+</ul>
+<p>For most datasets, adapter removal and light quality trimming are sufficient.</p>
+<p>The conda environment (getorganelle) is also prepared with software (gffread) to  extract annotated genes and coding sequences (CDS) from a chloroplast genome assembled with GetOrganelle and annotated using GeSeq.</p>
+<hr />
+<h2 id="3-software-requirements">3. Software Requirements<a class="headerlink" href="#3-software-requirements" title="Permanent link">&para;</a></h2>
+<h3 id="conda-environment">Conda Environment<a class="headerlink" href="#conda-environment" title="Permanent link">&para;</a></h3>
+<p>Create a dedicated environment:</p>
+<p>For Illumina QC:
+<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>illumina-qc<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>fastqc<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>multiqc<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>fastp<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>parallel<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>seqkit<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11
+<span class="w">    </span>-c<span class="w"> </span>bioconda<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-c<span class="w"> </span>conda-forge
+</code></pre></div></p>
+<p>For Getorganelle:
+<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>create<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-n<span class="w"> </span>getorganelle<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-c<span class="w"> </span>conda-forge<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-c<span class="w"> </span>bioconda<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>gffread<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>getorganelle<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>seqkit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>bandage
+</code></pre></div></p>
+<p>Activate:</p>
+<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>activate<span class="w"> </span>illumina-qc
+conda<span class="w"> </span>activate<span class="w"> </span>getorganelle<span class="w"> </span><span class="c1"># one at a time :-)</span>
+</code></pre></div>
+<p>Verify installation:</p>
+<div class="highlight"><pre><span></span><code>fastqc<span class="w"> </span>--version
+multiqc<span class="w"> </span>--version
+fastp<span class="w"> </span>--version
+parallel<span class="w"> </span>--version
+seqkit<span class="w"> </span>--version
+getorganelle<span class="w"> </span>--version
+gffread<span class="w"> </span>--version
+</code></pre></div>
+<hr />
+<h2 id="4-directory-structure">4. Directory Structure<a class="headerlink" href="#4-directory-structure" title="Permanent link">&para;</a></h2>
+<p>Recommended project layout:</p>
+<p><div class="highlight"><pre><span></span><code>project/
+├── raw_reads/
+│   ├── sample1_1.fastq.gz
+│   ├── sample1_2.fastq.gz
+│   ├── sample2_1.fastq.gz
+│   └── sample2_2.fastq.gz
+│
+├── fastqc_raw/
+├── fastqc_clean/
+├── multiqc_raw/
+├── multiqc_clean/
+├── cleaned_reads/
+└── getorganelle/
+</code></pre></div>
+A quick way to make the directories:
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>&lt;project-name&gt;/getorganelle-intro/<span class="o">{</span>raw_reads,fastqc_raw,fastqc_clean,multiqc_raw,multiqc_clean,cleaned_reads,getorganelle,fastp_reports<span class="o">}</span>
+<span class="c1"># brace expansion does the job quickly</span>
+</code></pre></div></p>
+<p>Move to your project directory:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>project
+</code></pre></div>
+<hr />
+<h2 id="5-flowthrough">5. Flowthrough<a class="headerlink" href="#5-flowthrough" title="Permanent link">&para;</a></h2>
+<h3 id="step-1-initial-quality-control">Step 1. Initial Quality Control<a class="headerlink" href="#step-1-initial-quality-control" title="Permanent link">&para;</a></h3>
+<h4 id="purpose">Purpose<a class="headerlink" href="#purpose" title="Permanent link">&para;</a></h4>
+<p>Evaluate raw sequencing quality before trimming.</p>
+<hr />
+<h4 id="run-fastqc">Run FastQC<a class="headerlink" href="#run-fastqc" title="Permanent link">&para;</a></h4>
+<p>Single sample:</p>
+<div class="highlight"><pre><span></span><code>fastqc<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>raw_reads/sample_1.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>raw_reads/sample_2.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--threads<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--outdir<span class="w"> </span>fastqc_raw
+</code></pre></div>
+<hr />
+<h4 id="batch-processing-with-gnu-parallel">Batch Processing with GNU Parallel<a class="headerlink" href="#batch-processing-with-gnu-parallel" title="Permanent link">&para;</a></h4>
+<p>The following command assumes paired-end reads follow:</p>
+<div class="highlight"><pre><span></span><code>sample_1.fastq.gz
+sample_2.fastq.gz
+</code></pre></div>
+<p>pattern.</p>
+<div class="highlight"><pre><span></span><code>find<span class="w"> </span>raw_reads<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*_1.fastq.gz"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+parallel<span class="w"> </span>-j<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="s1">'fastqc {} {.}_2.fastq.gz \</span>
+<span class="s1">--threads 2 \</span>
+<span class="s1">--outdir fastqc_raw'</span>
+</code></pre></div>
+<hr />
+<h4 id="generate-multiqc-report">Generate MultiQC Report<a class="headerlink" href="#generate-multiqc-report" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>multiqc<span class="w"> </span>fastqc_raw<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>multiqc_raw
+</code></pre></div>
+<hr />
+<h4 id="review-results">Review Results<a class="headerlink" href="#review-results" title="Permanent link">&para;</a></h4>
+<p>Inspect:</p>
+<ul>
+<li>Per-base quality scores</li>
+<li>Adapter contamination</li>
+<li>Overrepresented sequences</li>
+<li>Sequence duplication levels</li>
+<li>Sequence length distributions</li>
+<li>GC content profiles</li>
+</ul>
+<p>!!!Note:
+ Use <em>fastq-raw.sh</em> script to run in parallel and batch</p>
+<hr />
+<h3 id="step-2-read-cleaning-with-fastp">Step 2. Read Cleaning with fastp<a class="headerlink" href="#step-2-read-cleaning-with-fastp" title="Permanent link">&para;</a></h3>
+<h4 id="recommended-default-workflow">Recommended Default Workflow<a class="headerlink" href="#recommended-default-workflow" title="Permanent link">&para;</a></h4>
+<p>For most genome skims and target enrichment datasets.</p>
+<div class="highlight"><pre><span></span><code>fastp<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-i<span class="w"> </span>sample_1.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-I<span class="w"> </span>sample_2.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>sample_clean_1.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-O<span class="w"> </span>sample_clean_2.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--detect_adapter_for_pe<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--cut_front<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--cut_tail<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--qualified_quality_phred<span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--length_required<span class="w"> </span><span class="m">50</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--thread<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--html<span class="w"> </span>sample_fastp.html<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--json<span class="w"> </span>sample_fastp.json
+</code></pre></div>
+<hr />
+<h4 id="parameter-explanation">Parameter Explanation<a class="headerlink" href="#parameter-explanation" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--detect_adapter_for_pe</code></td>
+<td>Automatically identifies adapters</td>
+</tr>
+<tr>
+<td><code>--cut_front</code></td>
+<td>Removes poor-quality bases at read start</td>
+</tr>
+<tr>
+<td><code>--cut_tail</code></td>
+<td>Removes poor-quality bases at read end</td>
+</tr>
+<tr>
+<td><code>--qualified_quality_phred 20</code></td>
+<td>Uses Q20 threshold</td>
+</tr>
+<tr>
+<td><code>--length_required 50</code></td>
+<td>Removes very short reads</td>
+</tr>
+<tr>
+<td><code>--thread 16</code></td>
+<td>Uses 16 CPU cores</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="step-3-batch-processing-with-gnu-parallel">Step 3. Batch Processing with GNU Parallel<a class="headerlink" href="#step-3-batch-processing-with-gnu-parallel" title="Permanent link">&para;</a></h3>
+<h4 id="recommended-batch-command">Recommended Batch Command<a class="headerlink" href="#recommended-batch-command" title="Permanent link">&para;</a></h4>
+<p>Input:</p>
+<div class="highlight"><pre><span></span><code>sampleA_1.fastq.gz
+sampleA_2.fastq.gz
+sampleB_1.fastq.gz
+sampleB_2.fastq.gz
+</code></pre></div>
+<p>Output:</p>
+<div class="highlight"><pre><span></span><code>cleaned_reads/sampleA_clean_1.fastq.gz
+cleaned_reads/sampleA_clean_2.fastq.gz
+cleaned_reads/sampleB_clean_1.fastq.gz
+cleaned_reads/sampleB_clean_2.fastq.gz
+</code></pre></div>
+<p>Run:</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>cleaned_reads
+mkdir<span class="w"> </span>-p<span class="w"> </span>fastp_reports
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>find<span class="w"> </span>raw_reads<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*_1.fastq.gz"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+parallel<span class="w"> </span>-j<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="s1">'</span>
+<span class="s1">sample=$(basename {} _1.fastq.gz)</span>
+
+<span class="s1">fastp \</span>
+<span class="s1">    -i raw_reads/${sample}_1.fastq.gz \</span>
+<span class="s1">    -I raw_reads/${sample}_2.fastq.gz \</span>
+<span class="s1">    -o cleaned_reads/${sample}_clean_1.fastq.gz \</span>
+<span class="s1">    -O cleaned_reads/${sample}_clean_2.fastq.gz \</span>
+<span class="s1">    --detect_adapter_for_pe \</span>
+<span class="s1">    --cut_front \</span>
+<span class="s1">    --cut_tail \</span>
+<span class="s1">    --qualified_quality_phred 20 \</span>
+<span class="s1">    --length_required 50 \</span>
+<span class="s1">    --thread 2 \</span>
+<span class="s1">    --html fastp_reports/${sample}.html \</span>
+<span class="s1">    --json fastp_reports/${sample}.json</span>
+<span class="s1">'</span>
+</code></pre></div>
+<h4 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h4>
+<ul>
+<li><code>-j 8</code> runs eight samples simultaneously.</li>
+<li>Each sample receives two CPU cores.</li>
+<li>Adjust according to available resources.</li>
+</ul>
+<p>!!!Notes:
+Use script fastp.sh</p>
+<hr />
+<h3 id="step-4-minimal-filtering-option">Step 4. Minimal Filtering Option<a class="headerlink" href="#step-4-minimal-filtering-option" title="Permanent link">&para;</a></h3>
+<p>For modern high-quality NovaSeq or NextSeq data, adapter removal alone is often sufficient.</p>
+<div class="highlight"><pre><span></span><code>fastp<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-i<span class="w"> </span>sample_1.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-I<span class="w"> </span>sample_2.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>sample_clean_1.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-O<span class="w"> </span>sample_clean_2.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--detect_adapter_for_pe<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--thread<span class="w"> </span><span class="m">16</span>
+</code></pre></div>
+<p>Recommended for:</p>
+<ul>
+<li>NovaSeq PE150</li>
+<li>High-quality NextSeq runs</li>
+<li>High-coverage genome skims</li>
+</ul>
+<hr />
+<h3 id="step-5-optional-contaminant-filtering">Step 5. Optional Contaminant Filtering<a class="headerlink" href="#step-5-optional-contaminant-filtering" title="Permanent link">&para;</a></h3>
+<h4 id="when-to-consider">When to Consider<a class="headerlink" href="#when-to-consider" title="Permanent link">&para;</a></h4>
+<p>Potentially useful for:</p>
+<ul>
+<li>Herbarium specimens</li>
+<li>Environmental samples</li>
+<li>Host-pathogen mixtures</li>
+<li>Severely contaminated datasets</li>
+</ul>
+<h4 id="typical-tools">Typical Tools<a class="headerlink" href="#typical-tools" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kraken2</td>
+<td>Taxonomic classification</td>
+</tr>
+<tr>
+<td>Bowtie2</td>
+<td>Reference-based filtering</td>
+</tr>
+<tr>
+<td>FastQ Screen</td>
+<td>Contamination assessment</td>
+</tr>
+</tbody>
+</table>
+<p>In most plastome projects this step is unnecessary.</p>
+<hr />
+<h3 id="step-6-quality-control-after-trimming">Step 6. Quality Control After Trimming<a class="headerlink" href="#step-6-quality-control-after-trimming" title="Permanent link">&para;</a></h3>
+<p>Run FastQC on cleaned reads.</p>
+<p>Single sample:</p>
+<div class="highlight"><pre><span></span><code>fastqc<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>cleaned_reads/sample_clean_1.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>cleaned_reads/sample_clean_2.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--threads<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--outdir<span class="w"> </span>fastqc_clean
+</code></pre></div>
+<hr />
+<h4 id="batch-processing">Batch Processing<a class="headerlink" href="#batch-processing" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>find<span class="w"> </span>cleaned_reads<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*_clean_1.fastq.gz"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+parallel<span class="w"> </span>-j<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="s1">'fastqc {} {.}_clean_2.fastq.gz \</span>
+<span class="s1">--threads 2 \</span>
+<span class="s1">--outdir fastqc_clean'</span>
+</code></pre></div>
+<p>Generate summary:</p>
+<div class="highlight"><pre><span></span><code>multiqc<span class="w"> </span>fastqc_clean<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>multiqc_clean
+</code></pre></div>
+<hr />
+<h4 id="verify">Verify<a class="headerlink" href="#verify" title="Permanent link">&para;</a></h4>
+<p>Confirm:</p>
+<ul>
+<li>Adapter sequences removed</li>
+<li>No strong quality deterioration</li>
+<li>Read retention remains high</li>
+<li>Read lengths are reasonable</li>
+</ul>
+<hr />
+<h3 id="step-7-run-getorganelle">Step 7. Run GetOrganelle<a class="headerlink" href="#step-7-run-getorganelle" title="Permanent link">&para;</a></h3>
+<h4 id="install-plastomes">Install plastomes<a class="headerlink" href="#install-plastomes" title="Permanent link">&para;</a></h4>
+<p>Avoid this :-)
+<div class="highlight"><pre><span></span><code><span class="c1">############################################################################</span>
+ERROR:<span class="w"> </span>default<span class="w"> </span>embplant_pt,embplant_mt<span class="w"> </span>database<span class="w"> </span>not<span class="w"> </span>added<span class="w"> </span>yet!
+
+Install<span class="w"> </span>it<span class="w"> </span>by:<span class="w"> </span>get_organelle_config.py<span class="w"> </span>-a<span class="w"> </span>embplant_pt,embplant_mt
+or
+Install<span class="w"> </span>all<span class="w"> </span>types<span class="w"> </span>by:<span class="w"> </span>get_organelle_config.py<span class="w"> </span>-a<span class="w"> </span>all
+GetOrganelle<span class="w"> </span>completed.
+</code></pre></div></p>
+<h4 id="chloroplast-genome">Chloroplast Genome<a class="headerlink" href="#chloroplast-genome" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>get_organelle_from_reads.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-1<span class="w"> </span>cleaned_reads/sample_clean_1.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-2<span class="w"> </span>cleaned_reads/sample_clean_2.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>getorganelle/sample_pt<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-F<span class="w"> </span>embplant_pt<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-t<span class="w"> </span><span class="m">16</span>
+</code></pre></div>
+<hr />
+<h4 id="mitochondrial-genome">Mitochondrial Genome<a class="headerlink" href="#mitochondrial-genome" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>get_organelle_from_reads.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-1<span class="w"> </span>cleaned_reads/sample_clean_1.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-2<span class="w"> </span>cleaned_reads/sample_clean_2.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>getorganelle/sample_mt<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-F<span class="w"> </span>embplant_mt<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-t<span class="w"> </span><span class="m">16</span>
+</code></pre></div>
+<hr />
+<h4 id="nuclear-ribosomal-dna">Nuclear Ribosomal DNA<a class="headerlink" href="#nuclear-ribosomal-dna" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>get_organelle_from_reads.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-1<span class="w"> </span>cleaned_reads/sample_clean_1.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-2<span class="w"> </span>cleaned_reads/sample_clean_2.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>getorganelle/sample_nr<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-F<span class="w"> </span>embplant_nr<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-t<span class="w"> </span><span class="m">16</span>
+</code></pre></div>
+<hr />
+<h4 id="batch-getorganelle-processing">Batch GetOrganelle Processing<a class="headerlink" href="#batch-getorganelle-processing" title="Permanent link">&para;</a></h4>
+<p>Example chloroplast assembly for all samples.</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>getorganelle
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>find<span class="w"> </span>cleaned_reads<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*_clean_1.fastq.gz"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+parallel<span class="w"> </span>-j<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="s1">'</span>
+<span class="s1">sample=$(basename {} _clean_1.fastq.gz)</span>
+
+<span class="s1">get_organelle_from_reads.py \</span>
+<span class="s1">    -1 cleaned_reads/${sample}_clean_1.fastq.gz \</span>
+<span class="s1">    -2 cleaned_reads/${sample}_clean_2.fastq.gz \</span>
+<span class="s1">    -o getorganelle/${sample}_pt \</span>
+<span class="s1">    -F embplant_pt \</span>
+<span class="s1">    -t 4</span>
+<span class="s1">'</span>
+</code></pre></div>
+<hr />
+<h2 id="6-recommendations-by-dataset-type">6. Recommendations by Dataset Type<a class="headerlink" href="#6-recommendations-by-dataset-type" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NovaSeq PE150</td>
+<td>Adapter removal only or minimal filtering</td>
+</tr>
+<tr>
+<td>NextSeq PE150</td>
+<td>Minimal filtering</td>
+</tr>
+<tr>
+<td>MiSeq PE250</td>
+<td>Q20 trimming</td>
+</tr>
+<tr>
+<td>MiSeq PE300</td>
+<td>Q20 trimming</td>
+</tr>
+<tr>
+<td>Older HiSeq</td>
+<td>Adapter removal plus Q20 trimming</td>
+</tr>
+<tr>
+<td>Herbarium DNA</td>
+<td>Avoid aggressive filtering</td>
+</tr>
+<tr>
+<td>Genome skims</td>
+<td>Standard workflow</td>
+</tr>
+<tr>
+<td>Target enrichment off-target reads</td>
+<td>Standard workflow</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-best-practices">7. Best Practices<a class="headerlink" href="#7-best-practices" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Always inspect raw reads before trimming.</li>
+<li>Remove adapters from all datasets.</li>
+<li>Avoid aggressive quality filtering.</li>
+<li>Avoid digital normalization.</li>
+<li>Avoid read error correction unless quality is genuinely poor.</li>
+<li>Retain short reads from degraded herbarium material whenever possible.</li>
+<li>Review assembly graphs in Bandage when assemblies are fragmented.</li>
+<li>Store FastQC, MultiQC and fastp reports with the final assembly results.</li>
+</ol>
+<hr />
+<h2 id="8-troubleshooting">8. Troubleshooting<a class="headerlink" href="#8-troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="few-organelle-reads-recovered">Few Organelle Reads Recovered<a class="headerlink" href="#few-organelle-reads-recovered" title="Permanent link">&para;</a></h3>
+<p>Possible causes:</p>
+<ul>
+<li>Poor DNA quality</li>
+<li>Low organellar copy number</li>
+<li>Excessive trimming</li>
+<li>Incorrect GetOrganelle seed database</li>
+</ul>
+<p>Try:</p>
+<ul>
+<li>Less stringent filtering</li>
+<li>Increased GetOrganelle iterations</li>
+<li>Increased read subsampling limits</li>
+</ul>
+<hr />
+<h3 id="fragmented-assemblies">Fragmented Assemblies<a class="headerlink" href="#fragmented-assemblies" title="Permanent link">&para;</a></h3>
+<p>Possible causes:</p>
+<ul>
+<li>Insufficient coverage</li>
+<li>Repeat-rich genomes</li>
+<li>Contaminated libraries</li>
+</ul>
+<p>Inspect:</p>
+<div class="highlight"><pre><span></span><code>Bandage
+</code></pre></div>
+<p>using the generated assembly graph.</p>
+<hr />
+<h2 id="9-summary">9. Summary<a class="headerlink" href="#9-summary" title="Permanent link">&para;</a></h2>
+<p>Recommended workflow:</p>
+<div class="highlight"><pre><span></span><code>Raw reads
+    ↓
+FastQC
+    ↓
+MultiQC
+    ↓
+fastp
+    ↓
+FastQC
+    ↓
+MultiQC
+    ↓
+GetOrganelle
+    ↓
+Bandage validation
+</code></pre></div>
+<p>For most plant Illumina datasets, adapter removal and light quality trimming using <code>fastp</code> provides optimal input for GetOrganelle while preserving the organellar read coverage needed for successful assembly.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

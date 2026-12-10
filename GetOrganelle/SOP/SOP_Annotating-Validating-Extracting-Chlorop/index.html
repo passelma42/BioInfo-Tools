@@ -1,0 +1,2609 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bioinformatics workflows, SOPs and scripts">
+      
+      
+        <meta name="author" content="Pieter Asselman">
+      
+      
+      
+        <link rel="prev" href="../SOP_GetOrganelle-Workflow-Step-by-Step/">
+      
+      
+        <link rel="next" href="../../info/INFO_fastp-Paired-endread-preprocessing/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Annotation and Validation - BioInfo-TOOLS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sop-annotating-validating-and-extracting-chloroplast-genes-from-geseq" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="BioInfo-TOOLS" class="md-header__button md-logo" aria-label="BioInfo-TOOLS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BioInfo-TOOLS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Annotation and Validation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  Tools
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="BioInfo-TOOLS" class="md-nav__button md-logo" aria-label="BioInfo-TOOLS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BioInfo-TOOLS
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GetOrganelle
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GetOrganelle
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOPs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SOPs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SOP_Preparing-Illumina-Shotgun-Reads-for-GetOrgan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparing Illumina Reads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SOP_GetOrganelle-Workflow-Step-by-Step/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GetOrganelle Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annotation and Validation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annotation and Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-purpose-and-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Purpose and principles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-software-and-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Software and installation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-input-and-output-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Input and output files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Input and output files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-getorganelle-input-for-geseq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 GetOrganelle input for GeSeq
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-geseq-outputs-to-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 GeSeq outputs to archive
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-recommended-geseq-annotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Recommended GeSeq annotation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Recommended GeSeq annotation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-basic-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Basic configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-complementary-annotation-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Complementary annotation methods
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-prepare-and-understand-the-combined-gff3fasta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Prepare and understand the combined GFF3+FASTA
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Prepare and understand the combined GFF3+FASTA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-gff3-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 GFF3 columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-manual-extraction-only-when-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Manual extraction, only when needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-run-the-v22-qc-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Run the v2.2 QC script
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Run the v2.2 QC script">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-script-structure-and-execution-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Script structure and execution order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-single-sequence-p23-164" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Single sequence: P23-164
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-multiple-scaffolds-p23-166" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Multiple scaffolds: P23-166
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-default-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Default reports
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-interpret-qc-results-correctly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Interpret QC results correctly
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Interpret QC results correctly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-features-names-loci-and-copies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Features, names, loci and copies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-typical-expectations-not-passfail-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Typical expectations, not pass/fail rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-observed-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Observed examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-scaffold-sum-and-inverted-repeats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Scaffold sum and inverted repeats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-sequence-id-validation-and-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Sequence-ID validation and troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-geneious-review-and-curated-sequence-extraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Geneious review and curated sequence extraction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Geneious review and curated sequence extraction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-import-and-verify-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Import and verify provenance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-compare-alternative-gene-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Compare alternative gene models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-validate-multi-exon-and-trans-spliced-cdss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Validate multi-exon and trans-spliced CDSs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-verify-protein-translation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Verify protein translation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95-choose-ir-copies-and-orthologs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 Choose IR copies and orthologs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#96-extract-noncoding-markers-correctly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.6 Extract noncoding markers correctly
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#97-export-curated-sequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.7 Export curated sequences
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#98-final-sequence-validation-checkpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.8 Final sequence validation checkpoint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#99-why-raw-gffread-output-is-diagnostic-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.9 Why raw gffread output is diagnostic only
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#910-select-the-correct-sequences-for-downstream-analyses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.10 Select the correct sequences for downstream analyses
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-quick-reference-gff3-commands-optional-manual-qc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Quick-reference GFF3 commands (optional manual QC)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Quick-reference GFF3 commands (optional manual QC)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feature-types-and-annotators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature types and annotators
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#count-cds-features-by-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Count CDS features by source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#list-distinct-cds-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        List distinct CDS names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#count-distinct-cds-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Count distinct CDS names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-the-filter-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the filter works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-selected-marker-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check selected marker annotations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-reproducibility-and-final-archiving-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Reproducibility and final archiving checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background Information (scripts)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Background Information (scripts)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info/INFO_fastp-Paired-endread-preprocessing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    fastp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info/INFO_qc-with-FastQC-MultiQC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FastQC and MultiQC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info/INFO_GeSeq-plastome-annotation-QC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GeSeq
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-purpose-and-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Purpose and principles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-software-and-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Software and installation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-input-and-output-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Input and output files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Input and output files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-getorganelle-input-for-geseq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 GetOrganelle input for GeSeq
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-geseq-outputs-to-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 GeSeq outputs to archive
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-recommended-geseq-annotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Recommended GeSeq annotation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Recommended GeSeq annotation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-basic-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Basic configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-complementary-annotation-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Complementary annotation methods
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-prepare-and-understand-the-combined-gff3fasta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Prepare and understand the combined GFF3+FASTA
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Prepare and understand the combined GFF3+FASTA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-gff3-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 GFF3 columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-manual-extraction-only-when-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Manual extraction, only when needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-run-the-v22-qc-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Run the v2.2 QC script
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Run the v2.2 QC script">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-script-structure-and-execution-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Script structure and execution order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-single-sequence-p23-164" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Single sequence: P23-164
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-multiple-scaffolds-p23-166" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Multiple scaffolds: P23-166
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-default-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Default reports
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-interpret-qc-results-correctly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Interpret QC results correctly
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Interpret QC results correctly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-features-names-loci-and-copies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Features, names, loci and copies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-typical-expectations-not-passfail-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Typical expectations, not pass/fail rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-observed-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Observed examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-scaffold-sum-and-inverted-repeats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Scaffold sum and inverted repeats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-sequence-id-validation-and-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Sequence-ID validation and troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-geneious-review-and-curated-sequence-extraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Geneious review and curated sequence extraction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Geneious review and curated sequence extraction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-import-and-verify-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Import and verify provenance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-compare-alternative-gene-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Compare alternative gene models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-validate-multi-exon-and-trans-spliced-cdss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Validate multi-exon and trans-spliced CDSs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-verify-protein-translation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Verify protein translation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95-choose-ir-copies-and-orthologs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 Choose IR copies and orthologs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#96-extract-noncoding-markers-correctly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.6 Extract noncoding markers correctly
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#97-export-curated-sequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.7 Export curated sequences
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#98-final-sequence-validation-checkpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.8 Final sequence validation checkpoint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#99-why-raw-gffread-output-is-diagnostic-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.9 Why raw gffread output is diagnostic only
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#910-select-the-correct-sequences-for-downstream-analyses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.10 Select the correct sequences for downstream analyses
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-quick-reference-gff3-commands-optional-manual-qc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Quick-reference GFF3 commands (optional manual QC)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Quick-reference GFF3 commands (optional manual QC)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feature-types-and-annotators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature types and annotators
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#count-cds-features-by-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Count CDS features by source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#list-distinct-cds-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        List distinct CDS names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#count-distinct-cds-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Count distinct CDS names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-the-filter-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the filter works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-selected-marker-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check selected marker annotations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-reproducibility-and-final-archiving-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Reproducibility and final archiving checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sop-annotating-validating-and-extracting-chloroplast-genes-from-geseq">SOP: Annotating, Validating and Extracting Chloroplast Genes from GeSeq<a class="headerlink" href="#sop-annotating-validating-and-extracting-chloroplast-genes-from-geseq" title="Permanent link">&para;</a></h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope</td>
+<td>Land-plant plastomes, including complete and scaffolded GetOrganelle assemblies</td>
+</tr>
+<tr>
+<td>Workflow</td>
+<td>GetOrganelle → GeSeq → QC screening → Geneious validation → curated FASTA</td>
+</tr>
+<tr>
+<td>Main QC input</td>
+<td>GeSeq combined <code>GFF3 + FASTA</code> file</td>
+</tr>
+<tr>
+<td>Manual validation input</td>
+<td>Corresponding GeSeq GenBank (<code>.gb</code> or <code>.gbff</code>)</td>
+</tr>
+<tr>
+<td>QC script</td>
+<td><code>plastome_annotation_qc-v2.2.sh</code></td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Revised technical SOP; validate Geneious menu labels and local software versions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-purpose-and-principles">1. Purpose and principles<a class="headerlink" href="#1-purpose-and-principles" title="Permanent link">&para;</a></h2>
+<p>This SOP covers preparing GetOrganelle plastid assemblies, annotating them with GeSeq, checking the GFF3 annotations, identifying discrepancies and using Geneious to export validated genes for barcoding, phylogenetics and comparative analyses.</p>
+<p><strong>Division of responsibilities:</strong></p>
+<ul>
+<li><strong>GetOrganelle</strong> reconstructs sequences and assembly graphs.</li>
+<li><strong>GeSeq</strong> predicts genes using reference similarity and complementary annotators.</li>
+<li><strong>The Bash QC script</strong> screens gene-name inventories, source redundancy, ambiguous bases and assembly layout.</li>
+<li><strong>Geneious</strong> is used to inspect gene models, verify CDS translations and export curated sequences.</li>
+</ul>
+<p><strong>Never equate</strong> a GFF3 feature count with the number of biological genes; a unique gene <em>name</em> is also not a verified gene locus or copy count. No automated QC statistic alone proves that an assembly is complete, circular or biologically correct.</p>
+<h2 id="2-software-and-installation">2. Software and installation<a class="headerlink" href="#2-software-and-installation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>Required for routine QC?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GetOrganelle</td>
+<td>Assembly</td>
+<td>Upstream</td>
+</tr>
+<tr>
+<td>GeSeq</td>
+<td>Annotation</td>
+<td>Web service</td>
+</tr>
+<tr>
+<td>Bash, AWK, <code>grep</code>, <code>sort</code>, <code>comm</code></td>
+<td>QC and diagnostics</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Geneious</td>
+<td>Manual gene-model validation and FASTA export</td>
+<td>Yes for final curated markers</td>
+</tr>
+<tr>
+<td>SeqKit</td>
+<td>Optional FASTA inspection</td>
+<td>No</td>
+</tr>
+<tr>
+<td>gffread</td>
+<td>Optional diagnostic extraction only</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Optional Conda installation:</p>
+<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>bioconda<span class="w"> </span>seqkit<span class="w"> </span>gffread
+seqkit<span class="w"> </span>version
+gffread<span class="w"> </span>--version
+</code></pre></div>
+<p>On Ubuntu/Debian, <code>gffread</code> can also be installed with <code>sudo apt install gffread</code>. The <strong>v2.2 QC script does not need gffread</strong>.</p>
+<h2 id="3-input-and-output-files">3. Input and output files<a class="headerlink" href="#3-input-and-output-files" title="Permanent link">&para;</a></h2>
+<h3 id="31-getorganelle-input-for-geseq">3.1 GetOrganelle input for GeSeq<a class="headerlink" href="#31-getorganelle-input-for-geseq" title="Permanent link">&para;</a></h3>
+<p>Prefer a validated complete path sequence:</p>
+<div class="highlight"><pre><span></span><code>embplant_pt.K105.complete.graph1.1.path_sequence.fasta
+</code></pre></div>
+<p>If a complete path is unavailable, use the scaffold output:</p>
+<div class="highlight"><pre><span></span><code>embplant_pt.K105.scaffolds.graph1.1.path_sequence.fasta
+</code></pre></div>
+<p>For scaffolded assemblies, retain the original assembly graph and paths. Do not assume the sum of scaffold lengths is the biological plastome length.</p>
+<h3 id="32-geseq-outputs-to-archive">3.2 GeSeq outputs to archive<a class="headerlink" href="#32-geseq-outputs-to-archive" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*_GFF3 + FASTA.gff3</code></td>
+<td>Combined annotations and sequences; <strong>only required input to QC script</strong></td>
+</tr>
+<tr>
+<td><code>*_GenBank.gb</code> / <code>*_GLOBAL_multi-GenBank.gbff</code></td>
+<td>Manual inspection and final gene extraction in Geneious</td>
+</tr>
+<tr>
+<td><code>*_GFF3.gff3</code></td>
+<td>Standalone annotation reference</td>
+</tr>
+<tr>
+<td><code>*_GBSON.json</code></td>
+<td>Optional machine-readable annotation archive</td>
+</tr>
+<tr>
+<td>Individual annotator reports</td>
+<td>Optional troubleshooting of conflicting predictions</td>
+</tr>
+</tbody>
+</table>
+<p>For a fragmented assembly, use the <strong>GLOBAL multi-GFF3+FASTA</strong> to assess all scaffolds together; retain individual scaffold annotations for follow-up.</p>
+<h2 id="4-recommended-geseq-annotation">4. Recommended GeSeq annotation<a class="headerlink" href="#4-recommended-geseq-annotation" title="Permanent link">&para;</a></h2>
+<h3 id="41-basic-configuration">4.1 Basic configuration<a class="headerlink" href="#41-basic-configuration" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Upload the GetOrganelle FASTA.</li>
+<li>Set genome type to <strong>Plastid (land plants)</strong>.</li>
+<li>Set topology to <strong>Circular</strong> only if supported by assembly evidence; use <strong>Linear</strong> for fragmented scaffolds.</li>
+<li>Enable IR annotation and trans-spliced <code>rps12</code> annotation when applicable.</li>
+<li>Request GenBank and GFF3+FASTA outputs.</li>
+</ol>
+<h3 id="42-complementary-annotation-methods">4.2 Complementary annotation methods<a class="headerlink" href="#42-complementary-annotation-methods" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Role</th>
+<th>Practical recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chloë</td>
+<td>Plastid gene models, CDS, tRNA and rRNA</td>
+<td>Enable CDS, tRNA and rRNA</td>
+</tr>
+<tr>
+<td>BLATX</td>
+<td>Protein-coding gene homology</td>
+<td>Use appropriate land-plant CDS references</td>
+</tr>
+<tr>
+<td>BLATN</td>
+<td>RNA/DNA reference similarity</td>
+<td>Useful for corroborating rRNA and tRNA</td>
+</tr>
+<tr>
+<td>ARAGORN</td>
+<td>tRNA detection</td>
+<td>Enable; inspect low-scoring predictions rather than accepting them automatically</td>
+</tr>
+<tr>
+<td>tRNAscan-SE</td>
+<td>Independent tRNA prediction</td>
+<td>Enable as complementary evidence</td>
+</tr>
+<tr>
+<td>MFannot</td>
+<td>Additional organellar annotation</td>
+<td>Not necessary for routine angiosperm plastomes; availability varies</td>
+</tr>
+<tr>
+<td>ARWEN</td>
+<td>Mainly mitochondrial tRNA prediction</td>
+<td>Usually not applicable to plastid settings</td>
+</tr>
+</tbody>
+</table>
+<p>For ARAGORN, the original workflow considered <strong>allow overlaps</strong>, <strong>fix introns</strong> and <strong>report low-scoring tRNAs</strong>, with default maximum intron length unless known loci are missed. Treat low-scoring and overlapping calls as review candidates. For BLAT, identity thresholds around 90–95% were explored in this project, but these are <strong>not universal defaults</strong>: stringent thresholds may miss divergent genes. Adjust to taxonomic distance and inspect the results.</p>
+<p><strong>Recommended strategy:</strong> run relevant tools together once, preserve all their annotations and resolve disagreements during curation. Do not search for a nonexistent universal “keep best annotation only” setting, and do not blindly prefer one annotator for every feature.</p>
+<h2 id="5-prepare-and-understand-the-combined-gff3fasta">5. Prepare and understand the combined GFF3+FASTA<a class="headerlink" href="#5-prepare-and-understand-the-combined-gff3fasta" title="Permanent link">&para;</a></h2>
+<p>A combined GeSeq export has nine-column GFF3 records followed by a <code>##FASTA</code> directive and sequence records.</p>
+<h3 id="51-gff3-columns">5.1 GFF3 columns<a class="headerlink" href="#51-gff3-columns" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>Column</th>
+<th>Meaning</th>
+<th>Example</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>seqid</code></td>
+<td>Scaffold/sequence identifier</td>
+<td><code>scaffold_1</code></td>
+<td>Link annotation to FASTA record</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>source</code></td>
+<td>Annotator</td>
+<td><code>Chloe</code>, <code>blatX</code></td>
+<td>Compare methods</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>type</code></td>
+<td>Feature class</td>
+<td><code>gene</code>, <code>CDS</code>, <code>tRNA</code>, <code>rRNA</code>, <code>exon</code>, <code>intron</code></td>
+<td>Filter features</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>start</code></td>
+<td>1-based start</td>
+<td><code>7594</code></td>
+<td>Genomic coordinates</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>end</code></td>
+<td>Inclusive end</td>
+<td><code>8132</code></td>
+<td>Genomic coordinates</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>score</code></td>
+<td>Source-specific score or <code>.</code></td>
+<td><code>100.0</code></td>
+<td>Context, not a universal confidence score</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>strand</code></td>
+<td>Orientation</td>
+<td><code>+</code> or <code>-</code></td>
+<td>Correct sequence orientation</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>phase</code></td>
+<td>CDS phase (<code>0</code>, <code>1</code>, <code>2</code> or <code>.</code>)</td>
+<td><code>1</code></td>
+<td>Offset to the next complete codon in the biological 5-prime direction; not a gene-wide reading-frame number</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><code>attributes</code></td>
+<td>Semicolon-delimited metadata</td>
+<td><code>ID=...;Parent=...;gene=ndhA</code></td>
+<td>Names and feature relationships</td>
+</tr>
+</tbody>
+</table>
+<p>Metadata directives such as <code>##gff-version 3</code> and <code>##sequence-region</code> are not annotation records. After <code>##FASTA</code>, lines are sequence data, not GFF3 features.</p>
+<h3 id="52-manual-extraction-only-when-needed">5.2 Manual extraction, only when needed<a class="headerlink" href="#52-manual-extraction-only-when-needed" title="Permanent link">&para;</a></h3>
+<p>The QC script performs this automatically. For troubleshooting:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Extract the sequence section from a combined GeSeq export.</span>
+awk<span class="w"> </span><span class="s1">'/^##FASTA[[:space:]]*$/ {f=1; next} f {print}'</span><span class="w"> </span><span class="s1">'GeSeq_GFF3+FASTA.gff3'</span><span class="w"> </span>&gt;<span class="w"> </span>sequences.fasta
+
+<span class="c1"># Extract the annotation section.</span>
+awk<span class="w"> </span><span class="s1">'/^##FASTA[[:space:]]*$/ {exit} {print}'</span><span class="w"> </span><span class="s1">'GeSeq_GFF3+FASTA.gff3'</span><span class="w"> </span>&gt;<span class="w"> </span>annotation.gff3
+</code></pre></div>
+<p>GeSeq GLOBAL scaffold exports may contain mismatched identifiers (e.g. <code>%28circular%29</code> versus <code>(circular)</code> or ASCII hyphens versus Unicode dashes). Never automatically guess scaffold pairings.</p>
+<h2 id="6-run-the-v22-qc-script">6. Run the v2.2 QC script<a class="headerlink" href="#6-run-the-v22-qc-script" title="Permanent link">&para;</a></h2>
+<p>Place <code>plastome_annotation_qc-v2.2.sh</code> alongside the data or use its absolute path:</p>
+<div class="highlight"><pre><span></span><code>chmod<span class="w"> </span>+x<span class="w"> </span>plastome_annotation_qc-v2.2.sh
+./plastome_annotation_qc-v2.2.sh<span class="w"> </span>--help
+</code></pre></div>
+<h3 id="61-script-structure-and-execution-order">6.1 Script structure and execution order<a class="headerlink" href="#61-script-structure-and-execution-order" title="Permanent link">&para;</a></h3>
+<p>The v2.2 script is organized into nine documented stages. It performs <strong>screening</strong>, not automatic gene curation.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Stage</th>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>parse_arguments()</code></td>
+<td>Reads <code>--input</code>, <code>--mode</code>, <code>--outdir</code>, <code>--detailed</code>, and help options.</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>prepare_files()</code></td>
+<td>Extracts <code>annotation.gff3</code> and <code>sequences.fasta</code>; normalizes CRLF only in working copies.</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>detect_layout()</code></td>
+<td>Distinguishes a single FASTA record from multiple scaffolds; does not establish circularity.</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>validate_sequence_ids()</code> and <code>validate_coordinates()</code></td>
+<td>Stops on unmatched sequence identifiers or out-of-range annotations.</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>collect_statistics()</code></td>
+<td>Creates distinct CDS/tRNA/rRNA name inventories and CDS feature counts per source.</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>write_geneious_checklist()</code></td>
+<td>Produces a short list of manual review tasks.</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>write_summary()</code></td>
+<td>Writes the concise QC report, including the scaffold-length and IR warning.</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>write_detailed_reports()</code></td>
+<td>Optionally creates feature and per-scaffold tables.</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><code>main()</code></td>
+<td>Calls the stages in a safe order.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Default output:</strong> <code>annotation_summary.txt</code>, <code>geneious_review.txt</code>, the gene-name inventories, <code>cds_by_source.tsv</code>, and working GFF3/FASTA files. Use <code>--detailed</code> for <code>feature_counts.tsv</code> and <code>per_scaffold_summary.tsv</code>.</p>
+<p>The corresponding fully annotated script is maintained separately as <code>GeSeq_QC_Script_v2.2_Annotated.md</code>; run the <code>.sh</code> executable rather than copying code from a rendered document.</p>
+<h3 id="62-single-sequence-p23-164">6.2 Single sequence: P23-164<a class="headerlink" href="#62-single-sequence-p23-164" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>./plastome_annotation_qc-v2.2.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input<span class="w"> </span>GeSeqjob-P164_GFF3+FASTA.gff3<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>auto<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--outdir<span class="w"> </span>annotation-qc-v2.2
+</code></pre></div>
+<p><code>auto</code> detects one record but does not independently verify circularity.</p>
+<h3 id="63-multiple-scaffolds-p23-166">6.3 Multiple scaffolds: P23-166<a class="headerlink" href="#63-multiple-scaffolds-p23-166" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>./plastome_annotation_qc-v2.2.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input<span class="w"> </span>corrected-GeSeq_P23-166_scaffolds_GLOBAL_multi-GFF3+FASTA.gff3<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>scaffolds<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--outdir<span class="w"> </span>annotation-qc-v2.2
+</code></pre></div>
+<p>Add <code>--detailed</code> to generate feature counts and per-scaffold statistics:</p>
+<div class="highlight"><pre><span></span><code>./plastome_annotation_qc-v2.2.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input<span class="w"> </span>corrected-GeSeq_P23-166_scaffolds_GLOBAL_multi-GFF3+FASTA.gff3<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>scaffolds<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--detailed<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--outdir<span class="w"> </span>annotation-qc-v2.2
+</code></pre></div>
+<h3 id="64-default-reports">6.4 Default reports<a class="headerlink" href="#64-default-reports" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>annotation_summary.txt</code></td>
+<td>Concise QC and important caveats</td>
+</tr>
+<tr>
+<td><code>geneious_review.txt</code></td>
+<td>Short manual review checklist</td>
+</tr>
+<tr>
+<td><code>unique_cds_genes.txt</code></td>
+<td>Distinct CDS <code>gene=</code> values</td>
+</tr>
+<tr>
+<td><code>unique_trna_genes.txt</code></td>
+<td>Distinct tRNA <code>gene=</code> values from all sources</td>
+</tr>
+<tr>
+<td><code>unique_rrna_genes.txt</code></td>
+<td>Distinct rRNA <code>gene=</code> values</td>
+</tr>
+<tr>
+<td><code>trna_names_not_in_chloe.txt</code></td>
+<td>Names from other predictors absent from Chloë's name list; <strong>not automatically false positives</strong></td>
+</tr>
+<tr>
+<td><code>cds_by_source.tsv</code></td>
+<td>Number of CDS feature records per annotator</td>
+</tr>
+<tr>
+<td><code>annotation.gff3</code>, <code>sequences.fasta</code></td>
+<td>Working copies of the input components</td>
+</tr>
+</tbody>
+</table>
+<p><code>--detailed</code> additionally creates <code>feature_counts.tsv</code> and <code>per_scaffold_summary.tsv</code>.</p>
+<h2 id="7-interpret-qc-results-correctly">7. Interpret QC results correctly<a class="headerlink" href="#7-interpret-qc-results-correctly" title="Permanent link">&para;</a></h2>
+<h3 id="71-features-names-loci-and-copies">7.1 Features, names, loci and copies<a class="headerlink" href="#71-features-names-loci-and-copies" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A <strong>feature</strong> is one GFF3 record, such as a CDS exon or tRNA prediction.</li>
+<li>A <strong>gene name</strong> is an attribute such as <code>gene=rbcL</code>. Sorting unique names removes repeated labels, not necessarily duplicated loci.</li>
+<li>A <strong>biological locus</strong> is a particular genomic location. A gene in the IR may have two genuine copies.</li>
+<li>Multi-exon genes such as <code>ndhA</code>, <code>ndhB</code>, <code>rpoC1</code>, <code>clpP1</code> and trans-spliced <code>rps12</code> may have multiple feature records per gene.</li>
+</ul>
+<p>For P23-164, <strong>102 Chloë CDS features + 102 BLATX CDS features</strong> coexist with <strong>79 distinct CDS gene names</strong>. The equal feature counts do not prove identical coordinates or exon models. A distinct-name inventory is useful for screening, but not proof of 79 verified functional loci. Use the phrase <strong>distinct annotated CDS gene names</strong> until gene models have been checked in Geneious.</p>
+<h3 id="72-typical-expectations-not-passfail-rules">7.2 Typical expectations, not pass/fail rules<a class="headerlink" href="#72-typical-expectations-not-passfail-rules" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Broad angiosperm reference point</th>
+<th>Caution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complete plastome length</td>
+<td>Often about 150–170 kb</td>
+<td>Varies by lineage; not applicable to scaffold sum</td>
+</tr>
+<tr>
+<td>Distinct protein-coding names</td>
+<td>Often about 75–90</td>
+<td>Gene loss, pseudogenes and naming differ</td>
+</tr>
+<tr>
+<td>Conventional tRNA names</td>
+<td>Often around 30–38</td>
+<td>Multiple predictors may add unusual names</td>
+</tr>
+<tr>
+<td>Distinct rRNA names</td>
+<td>Commonly 4</td>
+<td>IR copies increase loci but not names</td>
+</tr>
+<tr>
+<td>Ambiguous <code>N</code> bases</td>
+<td>Ideally 0</td>
+<td>Zero Ns does not establish correctness</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-observed-examples">7.3 Observed examples<a class="headerlink" href="#73-observed-examples" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>QC metric</th>
+<th style="text-align: right;">P23-164</th>
+<th style="text-align: right;">P23-166</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FASTA records</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Single-sequence length / scaffold sum</td>
+<td style="text-align: right;">169,669 bp</td>
+<td style="text-align: right;">207,911 bp</td>
+</tr>
+<tr>
+<td>N bases</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Distinct CDS names</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr>
+<td>Distinct tRNA names</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">34</td>
+</tr>
+<tr>
+<td>Distinct rRNA names</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Chloë CDS features</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">89</td>
+</tr>
+<tr>
+<td>BLATX CDS features</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">93</td>
+</tr>
+<tr>
+<td>tRNA names absent from Chloë</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table>
+<p>These values came from the user's GeSeq runs and are not independently validated gene-copy counts. An earlier P23-164 assembly length of 159,669 bp was also reported; confirm which assembly version is used before interpreting differences.</p>
+<h3 id="74-scaffold-sum-and-inverted-repeats">7.4 Scaffold sum and inverted repeats<a class="headerlink" href="#74-scaffold-sum-and-inverted-repeats" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>For a fragmented assembly, the sum of scaffold lengths is NOT a biological plastome-length estimate.</strong> Scaffolds may overlap or represent repeats and alternative paths. GeSeq annotates supplied sequences but does not deduplicate them. <strong>Gene-content recovery, scaffold length sum, and structural completeness are different quantities.</strong> A normal complete plastome contains both biological IR copies, so do <strong>not</strong> simply subtract one IR to “correct” the total.</p>
+</blockquote>
+<p>P23-166's 207,911 bp is the sum of 10 scaffold sequences, not proof of a 207,911 bp plastome. Inspect the GetOrganelle graph and consider reference alignment to assess overlap, IR structure and missing regions.</p>
+<h2 id="8-sequence-id-validation-and-troubleshooting">8. Sequence-ID validation and troubleshooting<a class="headerlink" href="#8-sequence-id-validation-and-troubleshooting" title="Permanent link">&para;</a></h2>
+<p>The script first creates working copies, normalizes CRLF endings in those copies and checks that GFF <code>seqid</code> values match FASTA identifiers <strong>exactly</strong>. It also checks coordinate bounds.</p>
+<p>Before running, confirm that the combined file exists and contains an embedded FASTA directive:</p>
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>-lh<span class="w"> </span><span class="s1">'GeSeq_GFF3+FASTA.gff3'</span>
+grep<span class="w"> </span>-n<span class="w"> </span><span class="s1">'^##FASTA'</span><span class="w"> </span><span class="s1">'GeSeq_GFF3+FASTA.gff3'</span>
+</code></pre></div>
+<p>After a successful run, inspect the generated outputs:</p>
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>-lh<span class="w"> </span>annotation-qc-v2.2/
+cat<span class="w"> </span>annotation-qc-v2.2/annotation_summary.txt
+cat<span class="w"> </span>annotation-qc-v2.2/geneious_review.txt
+</code></pre></div>
+<p>These are <strong>generated working files</strong>; the original GeSeq export remains unchanged.</p>
+<p>On mismatch the script stops and writes <code>seqid_validation_error.txt</code>. For example:</p>
+<div class="highlight"><pre><span></span><code>GFF:   scaffold_7--314464+%28circular%29
+FASTA: scaffold_7--314464+(circular)
+</code></pre></div>
+<ol>
+<li>Keep the original combined GeSeq export unchanged.</li>
+<li>Make a <strong>copy</strong> of the combined file.</li>
+<li>Verify the suspected scaffold pairing against the original GetOrganelle sequences.</li>
+<li>Edit only the confirmed FASTA header identifier to match GFF column 1 exactly. Do not change bases or coordinates.</li>
+<li>Rerun the QC script with <code>--input</code> pointing to the corrected copy.</li>
+</ol>
+<p>Unicode punctuation and URL-encoding differences are <strong>not</strong> automatically repaired. CRLF conversion is handled in generated working copies.</p>
+<h2 id="9-geneious-review-and-curated-sequence-extraction">9. Geneious review and curated sequence extraction<a class="headerlink" href="#9-geneious-review-and-curated-sequence-extraction" title="Permanent link">&para;</a></h2>
+<p>The QC report is a <strong>screening step</strong>, not a substitute for validating the annotated nucleotide and protein sequences. Use the matching GeSeq GenBank output for the final curated exports.</p>
+<h3 id="91-import-and-verify-provenance">9.1 Import and verify provenance<a class="headerlink" href="#91-import-and-verify-provenance" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Import the GenBank <code>.gb</code> or <code>.gbff</code> file corresponding to the <strong>same GeSeq job and assembly version</strong> as the QC report.</li>
+<li>Check the number and identifiers of sequences/scaffolds and confirm they match the QC output.</li>
+<li>Retain the original assembly FASTA and GeSeq GenBank unchanged. Work with a separate curated copy or export.</li>
+<li>Record the sample ID, assembly version, GeSeq version and annotators before editing any annotations.</li>
+</ol>
+<h3 id="92-compare-alternative-gene-models">9.2 Compare alternative gene models<a class="headerlink" href="#92-compare-alternative-gene-models" title="Permanent link">&para;</a></h3>
+<p>For each selected phylogenetic marker, inspect its <code>gene</code>, <code>CDS</code>, <code>exon</code> and <code>intron</code> annotations, including strand and genomic coordinates. Where Chloë and BLATX both predict the gene, compare:</p>
+<ul>
+<li>CDS start and stop coordinates;</li>
+<li>exon count, splice junctions and intron positions;</li>
+<li>whether predictions represent the same locus or distinct IR copies;</li>
+<li>reference similarity and predicted protein translation.</li>
+</ul>
+<p>Do <strong>not</strong> automatically choose a single annotator for all CDS, tRNA or rRNA genes. Agreement between tools supports a model but does not independently validate it.</p>
+<h3 id="93-validate-multi-exon-and-trans-spliced-cdss">9.3 Validate multi-exon and trans-spliced CDSs<a class="headerlink" href="#93-validate-multi-exon-and-trans-spliced-cdss" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Select the <strong>complete joined CDS annotation</strong>, not one exon or a whole genomic interval including introns.</li>
+<li>Confirm that exon segments are joined in biological order, respecting the <code>+</code> or <code>-</code> strand.</li>
+<li>For reverse-strand genes, verify that the extracted sequence is in coding orientation.</li>
+<li>Inspect trans-spliced <code>rps12</code> separately, including its spatially separated exons and possible IR-associated copies.</li>
+<li>Compare questionable exon boundaries against a suitably related reference plastome.</li>
+</ol>
+<p><strong>GFF3 phase caution:</strong> Column 8 indicates the number of nucleotides from the 5-prime end of a CDS segment to the next complete codon, taking strand into account. It is <strong>not</strong> the translation frame of the entire gene. A phase of <code>1</code> is not an instruction to translate the whole extracted sequence in SeqKit frame 2.</p>
+<h3 id="94-verify-protein-translation">9.4 Verify protein translation<a class="headerlink" href="#94-verify-protein-translation" title="Permanent link">&para;</a></h3>
+<p>Translate the <strong>curated joined CDS</strong> using the appropriate genetic code (NCBI table 11 is generally appropriate for land-plant plastids). Check:</p>
+<ul>
+<li>a biologically plausible initiation and termination;</li>
+<li>expected protein length and reading frame;</li>
+<li>no unexpected internal stop codons;</li>
+<li>absence of unexplained frameshifts or missing exons;</li>
+<li>broad agreement with a trusted ortholog or GeSeq GenBank <code>/translation</code> qualifier.</li>
+</ul>
+<p>A stop-free translation alone does not prove that a gene model is correct. Conversely, an unusual start or partial CDS should be recorded and assessed rather than automatically rejected.</p>
+<h3 id="95-choose-ir-copies-and-orthologs">9.5 Choose IR copies and orthologs<a class="headerlink" href="#95-choose-ir-copies-and-orthologs" title="Permanent link">&para;</a></h3>
+<p>Some plastid genes occur twice in the two biological inverted repeats. Do not mistake these copies for duplicate annotations from Chloë/BLATX. For gene-based phylogeny, normally retain <strong>one appropriate orthologous copy per sample</strong>, using a consistent copy-selection rule and documenting it. For scaffolded assemblies, avoid selecting alternative graph paths or overlapping fragments as independent loci.</p>
+<h3 id="96-extract-noncoding-markers-correctly">9.6 Extract noncoding markers correctly<a class="headerlink" href="#96-extract-noncoding-markers-correctly" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>rbcL</code>, <code>matK</code> and <code>ndhF</code> are protein-coding CDS markers.</li>
+<li>The commonly used <code>trnL-UAA</code> intron is <strong>not</strong> the mature tRNA sequence; extract the intron region explicitly.</li>
+<li><code>psbA–trnH</code> is an intergenic spacer; extract the sequence <strong>between</strong> the flanking genes, accounting for strand orientation and plastome circularity.</li>
+<li>rRNA and tRNA features must be exported according to the intended marker, not assumed to be present in a CDS-only FASTA.</li>
+</ul>
+<h3 id="97-export-curated-sequences">9.7 Export curated sequences<a class="headerlink" href="#97-export-curated-sequences" title="Permanent link">&para;</a></h3>
+<p>Export each validated locus from Geneious as nucleotide FASTA (and protein FASTA where required). Use consistent, informative headers, for example:</p>
+<div class="highlight"><pre><span></span><code>&gt;P23-166_ndhA
+ATG...
+</code></pre></div>
+<p>If both IR copies are intentionally retained, label them unambiguously, such as <code>P23-166_ndhB_IRa</code> and <code>P23-166_ndhB_IRb</code>. Avoid introducing duplicate orthologs into concatenated alignments.</p>
+<h3 id="98-final-sequence-validation-checkpoint">9.8 Final sequence validation checkpoint<a class="headerlink" href="#98-final-sequence-validation-checkpoint" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Required evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity and orthology</td>
+<td>Expected gene and reference context</td>
+</tr>
+<tr>
+<td>Orientation</td>
+<td>Correct coding strand</td>
+</tr>
+<tr>
+<td>Completeness</td>
+<td>Full CDS or explicitly marked partial sequence</td>
+</tr>
+<tr>
+<td>Exon joining</td>
+<td>Correct segment order and splice boundaries</td>
+</tr>
+<tr>
+<td>Translation</td>
+<td>Plausible protein, no unexplained internal stops</td>
+</tr>
+<tr>
+<td>IR treatment</td>
+<td>Consistent copy selection</td>
+</tr>
+<tr>
+<td>Provenance</td>
+<td>Sample, gene, annotator/model and assembly version recorded</td>
+</tr>
+<tr>
+<td>Alignment readiness</td>
+<td>Comparable homologous region across samples</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Only sequences passing this manual checkpoint should enter the curated phylogenetic FASTA collection.</strong></p>
+<h3 id="99-why-raw-gffread-output-is-diagnostic-only">9.9 Why raw <code>gffread</code> output is diagnostic only<a class="headerlink" href="#99-why-raw-gffread-output-is-diagnostic-only" title="Permanent link">&para;</a></h3>
+<p>In P23-166, <code>gffread</code> produced split BLATX <code>ndhA</code> fragments and a Chloë CDS whose naive translation had many stops. The GeSeq GenBank <code>complement(join(...))</code> model and Geneious instead produced a plausible NDH-A protein beginning <code>MIIDTTEIQA...</code>. Raw GFF3-to-<code>gffread</code> extraction can mishandle GeSeq's unconventional parent relationships and CDS phases. Do not automatically treat <code>genes.fasta</code>, <code>cds.fasta</code> or <code>proteins.faa</code> from that route as validated markers.</p>
+<h3 id="910-select-the-correct-sequences-for-downstream-analyses">9.10 Select the correct sequences for downstream analyses<a class="headerlink" href="#910-select-the-correct-sequences-for-downstream-analyses" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Analysis</th>
+<th>Curated sequence to export</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole-plastome alignment</td>
+<td>Verified complete plastome FASTA, with IR and structural treatment specified</td>
+</tr>
+<tr>
+<td>Gene-based phylogeny</td>
+<td>Orthologous, curated gene/CDS FASTAs (<code>rbcL</code>, <code>matK</code>, <code>ndhF</code>, <code>ycf1</code>, etc.)</td>
+</tr>
+<tr>
+<td>Protein-based comparisons</td>
+<td>Verified translated CDS proteins</td>
+</tr>
+<tr>
+<td>DNA barcoding</td>
+<td>Validated regions, including non-CDS markers such as the <code>trnL-UAA</code> intron and <code>psbA–trnH</code> spacer</td>
+</tr>
+<tr>
+<td>Plastome structure</td>
+<td>GenBank annotations plus assembly graph and validated sequence paths</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-quick-reference-gff3-commands-optional-manual-qc">10. Quick-reference GFF3 commands (optional manual QC)<a class="headerlink" href="#10-quick-reference-gff3-commands-optional-manual-qc" title="Permanent link">&para;</a></h2>
+<p>Run these against <code>annotation.gff3</code> in the QC output directory. These commands are supplementary; the script already generates the routine summaries.</p>
+<h3 id="feature-types-and-annotators">Feature types and annotators<a class="headerlink" href="#feature-types-and-annotators" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>awk<span class="w"> </span>-F<span class="w"> </span><span class="s1">'\t'</span><span class="w"> </span><span class="s1">'!/^#/ &amp;&amp; NF==9 {n[$3]++} END {for(k in n) print k, n[k]}'</span><span class="w"> </span>annotation.gff3<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort
+awk<span class="w"> </span>-F<span class="w"> </span><span class="s1">'\t'</span><span class="w"> </span><span class="s1">'!/^#/ &amp;&amp; NF==9 {n[$2]++} END {for(k in n) print k, n[k]}'</span><span class="w"> </span>annotation.gff3<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort
+</code></pre></div>
+<h3 id="count-cds-features-by-source">Count CDS features by source<a class="headerlink" href="#count-cds-features-by-source" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>awk<span class="w"> </span>-F<span class="w"> </span><span class="s1">'\t'</span><span class="w"> </span><span class="s1">'$3=="CDS" {n[$2]++} END {for(k in n) print k, n[k]}'</span><span class="w"> </span>annotation.gff3<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort
+</code></pre></div>
+<h3 id="list-distinct-cds-names">List distinct CDS names<a class="headerlink" href="#list-distinct-cds-names" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>awk<span class="w"> </span>-F<span class="w"> </span><span class="s1">'\t'</span><span class="w"> </span><span class="s1">'$3=="CDS" {</span>
+<span class="s1">  n=split($9,a,";")</span>
+<span class="s1">  for(i=1;i&lt;=n;i++) if(a[i]~/^gene=/) print substr(a[i],6)</span>
+<span class="s1">}'</span><span class="w"> </span>annotation.gff3<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-u
+</code></pre></div>
+<h3 id="count-distinct-cds-names">Count distinct CDS names<a class="headerlink" href="#count-distinct-cds-names" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>awk<span class="w"> </span>-F<span class="w"> </span><span class="s1">'\t'</span><span class="w"> </span><span class="s1">'$3=="CDS" {</span>
+<span class="s1">  n=split($9,a,";")</span>
+<span class="s1">  for(i=1;i&lt;=n;i++) if(a[i]~/^gene=/) print substr(a[i],6)</span>
+<span class="s1">}'</span><span class="w"> </span>annotation.gff3<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-u<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</code></pre></div>
+<p>Change <code>CDS</code> to <code>tRNA</code> or <code>rRNA</code> for the other inventories.</p>
+<h3 id="how-the-filter-works">How the filter works<a class="headerlink" href="#how-the-filter-works" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>awk -F '\t' '$3=="CDS"'</code></td>
+<td>Keep rows whose third column is CDS</td>
+</tr>
+<tr>
+<td><code>split($9,a,";")</code></td>
+<td>Separate semicolon-delimited attributes</td>
+</tr>
+<tr>
+<td><code>a[i]~/^gene=/</code></td>
+<td>Find the gene-name attribute</td>
+</tr>
+<tr>
+<td><code>substr(a[i],6)</code></td>
+<td>Remove the <code>gene=</code> prefix</td>
+</tr>
+<tr>
+<td><code>sort -u</code></td>
+<td>Sort and remove repeated names</td>
+</tr>
+<tr>
+<td><code>wc -l</code></td>
+<td>Count resulting names</td>
+</tr>
+</tbody>
+</table>
+<p>Equivalent basic <code>grep</code> expression: <code>grep -o 'gene=[^;]*'</code> means “print only <code>gene=</code> followed by characters up to the next semicolon.” It does not by itself restrict to CDS rows.</p>
+<h3 id="check-selected-marker-annotations">Check selected marker annotations<a class="headerlink" href="#check-selected-marker-annotations" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>awk<span class="w"> </span>-F<span class="w"> </span><span class="s1">'\t'</span><span class="w"> </span><span class="s1">'$9 ~ /(^|;)gene=(rbcL|matK|ndhF|ycf1)(;|$)/ {print $1,$2,$3,$4,$5,$7,$9}'</span><span class="w"> </span>annotation.gff3
+</code></pre></div>
+<h2 id="11-reproducibility-and-final-archiving-checklist">11. Reproducibility and final archiving checklist<a class="headerlink" href="#11-reproducibility-and-final-archiving-checklist" title="Permanent link">&para;</a></h2>
+<p>Record at least: sample ID, input FASTA and assembly version, GetOrganelle settings, GeSeq job/version and reference set, enabled annotation tools, QC script version (2.2), Geneious version, date, and curation decisions. Keep a short log of excluded or partial loci and reasons.</p>
+<ul>
+<li>[ ] GetOrganelle assembly version and graph retained.</li>
+<li>[ ] GeSeq settings and reference set recorded.</li>
+<li>[ ] Original GFF3+FASTA, GenBank and optional annotation reports archived.</li>
+<li>[ ] QC script run successfully, with no seqid or coordinate errors.</li>
+<li>[ ] Scaffold length interpreted as a sum, not biological plastome length, when fragmented.</li>
+<li>[ ] Geneious checklist completed for selected markers.</li>
+<li>[ ] Complete CDS structures, strand, translation and orthology verified.</li>
+<li>[ ] Curated FASTA exports saved with sample/gene identifiers and provenance.</li>
+<li>[ ] QC report and software/script version archived alongside final alignments.</li>
+</ul>
+<hr />
+<p><strong>Note:</strong> This consolidated SOP supersedes older drafts that recommended raw <code>gffread</code> CDS output as directly suitable for phylogenetics. The v2.2 QC + Geneious curation workflow is the default.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
