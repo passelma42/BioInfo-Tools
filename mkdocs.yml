@@ -1,0 +1,39 @@
+site_name: BioInfo-TOOLS
+site_description: Bioinformatics workflows, SOPs and scripts
+site_author: Pieter Asselman
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true
+nav:
+  - Home: index.md
+
+  - Tools:
+      - GetOrganelle:
+          - Overview: GetOrganelle/index.md
+
+          - SOPs:
+              - Preparing Illumina Reads: GetOrganelle/SOP/SOP_Preparing-Illumina-Shotgun-Reads-for-GetOrgan.md
+              - GetOrganelle Workflow: GetOrganelle/SOP/SOP_GetOrganelle-Workflow-Step-by-Step.md
+              - Annotation and Validation: GetOrganelle/SOP/SOP_Annotating-Validating-Extracting-Chlorop.md
+
+          - Background Information (scripts):
+              - fastp: GetOrganelle/info/INFO_fastp-Paired-endread-preprocessing.md
+              - FastQC and MultiQC: GetOrganelle/info/INFO_qc-with-FastQC-MultiQC.md
+              - GeSeq: GetOrganelle/info/INFO_GeSeq-plastome-annotation-QC.md
