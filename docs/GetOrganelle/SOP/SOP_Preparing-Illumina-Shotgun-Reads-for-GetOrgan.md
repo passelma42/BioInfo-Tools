@@ -176,9 +176,9 @@ sample_2.fastq.gz
 pattern.
 
 ```bash
-find raw_reads -name "*_1.fastq.gz" | \
+find raw_reads -type f -name "*_1.fastq.gz" | \
 parallel -j 8 \
-'fastqc {} {.}_2.fastq.gz \
+'fastqc {} {= s/_1\.fastq\.gz$/_2.fastq.gz/ =} \
 --threads 2 \
 --outdir fastqc_raw'
 ```
