@@ -1886,9 +1886,9 @@ A quick way to make the directories:
 sample_2.fastq.gz
 </code></pre></div>
 <p>pattern.</p>
-<div class="highlight"><pre><span></span><code>find<span class="w"> </span>raw_reads<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*_1.fastq.gz"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>find<span class="w"> </span>raw_reads<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*_1.fastq.gz"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
 parallel<span class="w"> </span>-j<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
-<span class="s1">'fastqc {} {.}_2.fastq.gz \</span>
+<span class="s1">'fastqc {} {= s/_1\.fastq\.gz$/_2.fastq.gz/ =} \</span>
 <span class="s1">--threads 2 \</span>
 <span class="s1">--outdir fastqc_raw'</span>
 </code></pre></div>
